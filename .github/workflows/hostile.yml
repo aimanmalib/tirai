@@ -4,7 +4,7 @@ name: hostile
 # for an unexpected reason, or if the positive control (real transactions at the block before they landed) is refused.
 on:
   schedule:
-    - cron: "23 * * * *"
+    - cron: "41 * * * *"
   workflow_dispatch:
 
 permissions:
