@@ -16,6 +16,8 @@ export interface AppDeps {
   limiter: RateLimiter;
   publicConfig: Record<string, unknown>;
   /** The relay's balance check: when it says paused, writes are refused with a clear reason. */
+  /** A forged recipient card for the utility, served by the "make the relay lie" demo. */
+  lyingCard?: unknown;
   funds?: () => Promise<{ paused: boolean; balanceQor: number | null }>;
   /** REST base used to find the Cosmos transaction that carried an EVM hash (explorer links). */
   rest?: string;
@@ -97,6 +99,7 @@ export function createApp(d: AppDeps) {
       const f = d.funds ? await d.funds() : { paused: false, balanceQor: null };
       return json(res, 200, { ...d.publicConfig, counts: d.store.counts(), relayStatus: f });
     }
+    if (req.method === "GET" && path === "/api/demo/lying-card" && d.lyingCard) return json(res, 200, d.lyingCard);
     if (req.method === "GET" && path === "/api/feed") return json(res, 200, { readings: d.store.readings(30), grants: d.store.grants(30) });
     const m = /^\/api\/meter\/(0x[0-9a-f]{64})$/.exec(path);
     if (req.method === "GET" && m) {

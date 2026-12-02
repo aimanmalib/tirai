@@ -8,6 +8,8 @@ test("page loads in both languages with no console errors", async ({ page }) => 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Your smart meter knows when you are home.");
   await page.getByRole("button", { name: "Draw the curtain" }).click();
   await expect(page.getByRole("button", { name: "Open the curtain" })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Make the relay lie" }).click();
+  await expect(page.getByText(/Refused before sealing: the card does not match/)).toBeVisible({ timeout: 30_000 });
   await page.getByRole("button", { name: "Bahasa Melayu" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Meter pintar anda tahu bila anda di rumah.");
   const width = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

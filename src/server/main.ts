@@ -10,6 +10,7 @@ import { loadChainConfig } from "./config.js";
 import { RateLimiter } from "./limits.js";
 import { Store } from "./store.js";
 import { evmOfQor } from "./addr.js";
+import { lyingCard } from "./lie.js";
 
 const root = resolve(process.env.TIRAI_ROOT ?? ".");
 const cfg = loadChainConfig(resolve(root, "config/chain.json"));
@@ -39,6 +40,7 @@ async function funds() {
 
 const app = createApp({
   funds,
+  lyingCard: lyingCard(JSON.parse(readFileSync(resolve(root, process.env.TIRAI_STATIC ?? "dist", "cards/utility.json"), "utf8"))),
   relay,
   store: new Store(process.env.TIRAI_DATA ?? resolve(root, "state/data")),
   limiter: new RateLimiter(limits),

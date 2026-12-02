@@ -130,3 +130,5 @@ footer p { margin: 4px 0; }
   .step-n { font-size: 30px; }
   .spy { grid-template-columns: minmax(0, 1fr); }
 }
+.lie { margin: 16px 0 4px; padding: 12px 14px; border-left: 3px solid var(--curtain); background: var(--paper-2); border-radius: 0 8px 8px 0; max-width: 68ch; }
+.lie .small { margin: 0 0 10px; }

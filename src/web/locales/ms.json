@@ -84,5 +84,9 @@
   "common.explorerHint": "Pautan transaksi membuka penjelajah QoreChain, yang bermula pada mainnet: tekan Testnet sekali di bahagian atas halamannya.",
   "footer.video": "Video demo (89 s, narasi klon suara AI pembina)",
   "relay.paused": "Relay demo dijeda: QOR ujiannya di bawah lantai yang mengekalkannya sepanjang penjurian. Setiap larian terdahulu masih di rantai: README menyenaraikan transaksinya, dan `pnpm verify` menyemaknya semula tanpa kunci. Membuka dan menyemak hari yang dimeterai masih berfungsi.",
-  "step5.keyNote": "Kunci peranan demo: benih nyahsulit juruaudit diterbitkan supaya anda boleh memainkan peranan juruaudit. Kunci akaun dan identitinya di rantai tidak diterbitkan."
+  "step5.keyNote": "Kunci peranan demo: benih nyahsulit juruaudit diterbitkan supaya anda boleh memainkan peranan juruaudit. Kunci akaun dan identitinya di rantai tidak diterbitkan.",
+  "lie.button": "Suruh relay menipu",
+  "lie.body": "Relay menghidang kad palsu untuk utiliti: kunci penyulitannya sendiri, ditandatangani dengan kuncinya sendiri. Jika pelayar mempercayainya, relay boleh membuka bacaan anda.",
+  "lie.refused": "Ditolak sebelum memeterai: kad tidak sepadan dengan kunci tandatangan utiliti di rantai ({reason}). Tiada apa-apa dimeterai atau dihantar.",
+  "lie.accepted": "Pelayar menerima kad palsu. Itu satu pepijat."
 }

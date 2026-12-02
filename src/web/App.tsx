@@ -32,6 +32,7 @@ export function App() {
   const [tamper, setTamper] = useState<string>();
   const [spy, setSpy] = useState<string>();
   const [audit, setAudit] = useState<{ grantId: number; live: boolean; day?: DayReadings }>();
+  const [lie, setLie] = useState<string>();
   const [sizes, setSizes] = useState<{ plain: number; sealed: number }>();
   const today = dayOf(Date.now() / 1000);
   const sample = useMemo(() => simulateDay(SAMPLE_ID, today - 1), [today]);
@@ -70,6 +71,15 @@ export function App() {
     setSizes({ plain: plaintext.length, sealed: envelope.length });
     setOpened(undefined); setTamper(undefined); setSpy(undefined);
     await refresh();
+  });
+
+  const makeRelayLie = run("lie", async () => {
+    if (!cfg) return;
+    const forged = await getJson("/api/demo/lying-card");
+    try {
+      await sealToAddresses({ rest: cfg.rest, chainId: CHAIN_ID, purpose: PURPOSE_READING, recipients: [{ address: cfg.utility, card: forged as never }], plaintext: new Uint8Array([1]) });
+      setLie("ACCEPTED");
+    } catch (e) { setLie(errText(e)); }
   });
 
   const latest = view?.readings[0];
@@ -204,6 +214,11 @@ export function App() {
                 ))}
               </div>
               {sizes && <p className="small">{t("step2.sizes", sizes)}</p>}
+              <div className="lie">
+                <p className="small">{t("lie.body")}</p>
+                <button type="button" className="btn btn-quiet" disabled={!cfg || !!busy} onClick={makeRelayLie}>{busy === "lie" ? t("common.waiting") : t("lie.button")}</button>
+                {lie && <p className={lie === "ACCEPTED" ? "error" : "refused"}>{lie === "ACCEPTED" ? t("lie.accepted") : t("lie.refused", { reason: lie })}</p>}
+              </div>
               {view?.readings.map((r) => (
                 <div key={r.tx} className="row small"><span>{t("common.day")} {dayLabel(r.day)}</span><code>{shortHex(r.envelopeHash)}</code>{tx(r.tx)}</div>
               ))}

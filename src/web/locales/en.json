@@ -84,5 +84,9 @@
   "common.explorerHint": "Transaction links open the QoreChain explorer, which starts on mainnet: press Testnet once at the top of its page.",
   "footer.video": "Demo video (89 s, narrated by an AI clone of the author's voice)",
   "relay.paused": "The demo relay is paused: its test QOR is below the floor that keeps it running through judging. Every earlier run is still on chain: the README lists the transactions, and `pnpm verify` re-checks them with no key. Opening and checking sealed days still works.",
-  "step5.keyNote": "Demo role key: the auditor's decryption seed is published so you can play the auditor. Its account keys and its identity on chain are not published."
+  "step5.keyNote": "Demo role key: the auditor's decryption seed is published so you can play the auditor. Its account keys and its identity on chain are not published.",
+  "lie.button": "Make the relay lie",
+  "lie.body": "The relay serves a forged card for the utility: its own encryption keys, signed with its own keys. If the browser trusted it, the relay could open your readings.",
+  "lie.refused": "Refused before sealing: the card does not match the utility's signing keys on chain ({reason}). Nothing was sealed or sent.",
+  "lie.accepted": "The browser accepted the forged card. That would be a bug."
 }
