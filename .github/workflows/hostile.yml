@@ -1,0 +1,26 @@
+name: hostile
+# Every hour until the end of judging (16 December 2026, UTC): 60 hostile calls against the live TiraiLedger on
+# qorechain-diana, simulated with eth_call (nothing is broadcast, no key is used). Fails if any is accepted, refused
+# for an unexpected reason, or if the positive control (real transactions at the block before they landed) is refused.
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hostile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm i -g pnpm@12.9.1 && pnpm install --frozen-lockfile
+      - name: 60 hostile calls against the live contract
+        run: |
+          if [ "$(date -u +%Y%m%d)" -gt 20261216 ]; then echo "The campaign ended on 16 December 2026 (UTC)."; exit 0; fi
+          HOSTILE_N=60 pnpm -s hostile --ci

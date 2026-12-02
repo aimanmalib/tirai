@@ -14,7 +14,8 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "accounts": "tsx scripts/accounts.ts",
-    "verify": "tsx scripts/verify.ts"
+    "verify": "tsx scripts/verify.ts",
+    "hostile": "tsx scripts/hostile.ts"
   },
   "dependencies": {
     "@cosmjs/amino": "0.39.0",
