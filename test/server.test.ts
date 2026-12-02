@@ -104,7 +104,7 @@ describe("rate limiter", () => {
     const l = new RateLimiter({ perIpWrites: 100, perIpWindowMinutes: 1, dailyWrites: 2, commitsPerMeter: 1 }, () => t);
     expect(l.take("a")).toBeUndefined();
     expect(l.take("b")).toBeUndefined();
-    expect(l.take("c")).toContain("today");
+    expect(l.take("c")).toBe("daily-cap");
     t += 86_400_000;
     expect(l.take("c")).toBeUndefined();
   });

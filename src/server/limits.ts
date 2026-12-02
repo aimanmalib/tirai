@@ -21,7 +21,7 @@ export class RateLimiter {
       this.day = today;
       this.dayCount = 0;
     }
-    if (this.dayCount >= this.l.dailyWrites) return "the demo has used today's transactions; it resets at 00:00 UTC";
+    if (this.dayCount >= this.l.dailyWrites) return "daily-cap";
     const since = t - this.l.perIpWindowMinutes * 60_000;
     const mine = (this.hits.get(ip) ?? []).filter((x) => x > since);
     if (mine.length >= this.l.perIpWrites) return `at most ${this.l.perIpWrites} transactions every ${this.l.perIpWindowMinutes} minutes from one address`;

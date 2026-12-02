@@ -91,5 +91,6 @@
   "lie.accepted": "Pelayar menerima kad palsu. Itu satu pepijat.",
   "quantum.button": "Pecahkan X25519 (penyerang kuantum)",
   "quantum.body": "Andaikan komputer kuantum telah memecahkan X25519 dan penyerang memegang kunci peribadi X25519 sebenar utiliti. Separuh ML-KEM-1024 masih perlu dipecahkan juga.",
-  "quantum.refused": "Masih tertutup: dengan kunci peribadi X25519 utiliti tetapi tanpa kunci peribadi ML-KEM-1024nya, sampul tidak terbuka ({code})."
+  "quantum.refused": "Masih tertutup: dengan kunci peribadi X25519 utiliti tetapi tanpa kunci peribadi ML-KEM-1024nya, sampul tidak terbuka ({code}).",
+  "relay.dailyCap": "Transaksi demo hari ini sudah habis, supaya relay menyimpan QOR ujiannya untuk baki tempoh penjurian. Ia bermula semula pada 00:00 UTC. Membuka dan menyemak hari yang dimeterai, «Suruh relay menipu» dan «Pecahkan X25519» masih berfungsi, dan `pnpm verify` menyemak semula setiap larian terdahulu tanpa kunci."
 }

@@ -91,5 +91,6 @@
   "lie.accepted": "The browser accepted the forged card. That would be a bug.",
   "quantum.button": "Break X25519 (quantum attacker)",
   "quantum.body": "Suppose a quantum computer has broken X25519 and the attacker holds the utility's real X25519 secret. The ML-KEM-1024 half still has to be broken too.",
-  "quantum.refused": "Still closed: with the utility's X25519 secret but not its ML-KEM-1024 secret, the envelope does not open ({code})."
+  "quantum.refused": "Still closed: with the utility's X25519 secret but not its ML-KEM-1024 secret, the envelope does not open ({code}).",
+  "relay.dailyCap": "Today's demo transactions are used up, so the relay keeps its test QOR for the rest of judging. It starts again at 00:00 UTC. Opening and checking sealed days, \"Make the relay lie\" and \"Break X25519\" still work, and `pnpm verify` re-checks every earlier run with no key."
 }

@@ -205,7 +205,7 @@ export function App() {
           <p className="section-lede">{t("steps.lede")}</p>
           <p className="small muted">{t("common.explorerHint")}</p>
           {cfg?.relayStatus?.paused && <p className="error" role="status">{t("relay.paused")}</p>}
-          {error && <p className="error" role="alert">{error === "relay-paused" ? t("relay.paused") : t("common.error", { error })}</p>}
+          {error && <p className="error" role="alert">{error === "relay-paused" ? t("relay.paused") : error === "daily-cap" ? t("relay.dailyCap") : t("common.error", { error })}</p>}
           <ol>
             <Step n={1} title={t("step1.title")} body={t("step1.body")} done={enrolled}>
               {enrolled ? (
