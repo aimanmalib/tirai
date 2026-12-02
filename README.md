@@ -167,7 +167,7 @@ TIRAI_ACCOUNTS=$PWD/state/accounts.json pnpm start   # site and relay on http://
 | --- | --- | --- |
 | Foundry unit and fuzz tests | 34 (31 unit, 3 fuzz with 512 runs each) | `cd contracts && forge test` |
 | Foundry invariants | 4, driven by a handler that sends valid and forged commits | same |
-| vitest (shared code and server) | 14 | `pnpm test` |
+| vitest (shared code, relay and server) | 19 | `pnpm test` |
 | Playwright (Chromium and WebKit iPhone 13) | 2 tests per browser; the chain test sends real transactions and runs only with `TIRAI_E2E_CHAIN=1` | `pnpm playwright test` |
 
 The invariants check that no forged reading is ever accepted, that each meter's day count matches the accepted

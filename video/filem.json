@@ -1,0 +1,50 @@
+{
+ "_nota": "Nilai filem (kaedah v2) yang boleh diubah tanpa sentuh kod: tempoh, masa mula setiap baris suara (saat), had sari kata, teks {{kunci}} templat. Lepas ubah: python3 -P -E ~/hackathon/pakej video bina <repo>",
+ "tempoh": 88.6,
+ "sari": {
+  "maks_perkataan": 7,
+  "tanpa": [
+   "close"
+  ]
+ },
+ "suara": [
+  {
+   "id": "hook",
+   "mula": 0.4
+  },
+  {
+   "id": "idea",
+   "mula": 7.61
+  },
+  {
+   "id": "install",
+   "mula": 17.2
+  },
+  {
+   "id": "seal",
+   "mula": 36.32
+  },
+  {
+   "id": "open",
+   "mula": 53.27
+  },
+  {
+   "id": "spy",
+   "mula": 62.86
+  },
+  {
+   "id": "audit",
+   "mula": 68.06
+  },
+  {
+   "id": "close",
+   "mula": 81.17
+  }
+ ],
+ "teks": {
+  "tajuk": "Tirai",
+  "slogan": "Meter readings only your utility can open. ML-KEM-1024 sealing in the browser, hashes and consent on QoreChain.",
+  "url": "tirai.sasateguh.com",
+  "label_ai": "Narration: AI clone of the author's own voice (ElevenLabs). Live demo on the QoreChain diana testnet, recorded 2 December 2026."
+ }
+}

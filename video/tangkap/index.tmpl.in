@@ -1,0 +1,58 @@
+<!doctype html>
+<!-- SUMBER (index.tmpl, kaedah v2 pakej juri). Written by video/tangkap/tmpl.py from video/tangkap/index.tmpl.in and the capture log. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <!--TOKEN-->
+    <style>
+      @font-face { font-family: "Familjen Grotesk"; font-weight: 700; src: url(data:font/woff2;base64,@FAM@) format("woff2"); }
+      @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; src: url(data:font/woff2;base64,@ATK@) format("woff2"); }
+      :root { --t-paper: #eef1ec; --t-ink: #1c2b2a; --t-curtain: #7a1f3d; --t-muted: #55625f; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--t-paper); }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--t-paper); color: var(--t-ink); font-family: "Atkinson Hyperlegible", sans-serif; }
+      .scene { position: absolute; inset: 0; overflow: hidden; background: var(--t-paper); }
+      .shot img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      .end { display: flex; flex-direction: column; justify-content: center; padding: 0 180px; }
+      .end .mark { width: 120px; height: 120px; margin-bottom: 40px; }
+      .end h1 { font: 700 150px/1 "Familjen Grotesk", sans-serif; letter-spacing: -0.035em; }
+      .end p { font: 400 52px/1.25 "Atkinson Hyperlegible", sans-serif; margin-top: 28px; max-width: 1400px; }
+      .end .url { color: var(--t-curtain); margin-top: 44px; font-weight: 400; }
+      .end .fine { position: absolute; left: 180px; bottom: 72px; font: 400 30px/1.35 "Atkinson Hyperlegible", sans-serif; color: var(--t-muted); }
+      .cap { position: absolute; left: 0; right: 0; bottom: 56px; text-align: center; z-index: 50; }
+      .cap span { display: inline-block; font: 400 40px/1.25 "Atkinson Hyperlegible", sans-serif; color: #fff; background: rgba(28, 43, 42, 0.88); padding: 8px 22px 10px; border-radius: 10px; max-width: 1600px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{{tempoh}}" data-width="1920" data-height="1080">
+      @SCENES@
+      <div id="s-close" class="clip scene end" data-start="@CLOSE0@" data-duration="@CLOSED@" data-track-index="1" data-track-kind="graphics">
+        <svg class="mark" viewBox="0 0 32 32"><rect x="3" y="4" width="26" height="3" rx="1.5" fill="#1c2b2a"/><path d="M5 8h10c-2 7-2 14 0 20H5z" fill="#7a1f3d"/><path d="M27 8H17c2 7 2 14 0 20h10z" fill="#7a1f3d"/><rect x="14.5" y="20" width="3" height="8" fill="#d99a12"/></svg>
+        <h1 id="close-t">{{tajuk}}</h1>
+        <p>{{slogan}}</p>
+        <p class="url" id="close-u">{{url}}</p>
+        <div class="fine">{{label_ai}}</div>
+      </div>
+      <div id="captions" data-track-kind="captions">
+        <!--SARI-->
+      </div>
+      <!--SUARA-->
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      @JS@
+      tl.fromTo("#close-t", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "expo.out" }, @CLOSEJS@);
+      tl.fromTo("#close-u", { opacity: 0 }, { opacity: 1, duration: 0.4 }, @CLOSEJS@ + 0.8);
+      document.querySelectorAll(".cap span").forEach((s) => {
+        const c = s.parentElement, st = +c.dataset.start, du = +c.dataset.duration;
+        tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none" }, st);
+        tl.to(s, { opacity: 0, duration: 0.1, ease: "power2.in" }, st + du - 0.1);
+      });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

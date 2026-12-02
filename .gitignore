@@ -21,6 +21,12 @@ playwright-report/
 coverage/
 *.log
 /video/*
+!/video/tangkap/
+!/video/skrip.json
+!/video/filem.json
+!/video/garis.json
+!/video/index.tmpl
+!/video/hyperframes.json
 !/video/README.md
 deploy/hos.env
 deploy/*_TAG

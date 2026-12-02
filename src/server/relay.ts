@@ -121,6 +121,12 @@ export class Relay {
       const key = fromHexStr(a.householdKey);
       const sig = fromHexStr(a.sig);
       if (key.length !== KEY_LEN || sig.length !== SIG_LEN) throw new RelayError("bad key or signature length");
+      const g = await this.read<{ meterId: Hex }>("grants", [BigInt(a.grantId)]).catch(() => {
+        throw new RelayError("no such grant");
+      });
+      const nonce = await this.consentNonce(g.meterId);
+      const msg = revokeMessage(this.d.evmChainId, this.d.ledger, BigInt(a.grantId), nonce);
+      if (!pqVerify(key, fromHexStr(msg), sig)) throw new RelayError("the household signature does not match this withdrawal", 422);
       return this.send("revoke", [toHexStr(key), BigInt(a.grantId), toHexStr(sig)]);
     });
   }
@@ -131,4 +137,3 @@ export class Relay {
   }
 }
 
-export { revokeMessage };

@@ -1,0 +1,48 @@
+{
+ "_nota": "Narration for the Tirai demo film. sari = caption and the words spoken. Every claim maps to video/tangkap/log.json (a real press of the live demo on 2 December 2026), evidence/ or the contract source.",
+ "baris": [
+  {
+   "id": "hook",
+   "sari": "Your smart meter reports every half hour. A flat line from eight in the morning tells anyone who reads it that nobody is home."
+  },
+  {
+   "id": "idea",
+   "sari": "Tirai seals each day of readings in your browser, so only your utility can open it. This is the live demo on the QoreChain testnet, with no wallet needed."
+  },
+  {
+   "id": "install",
+   "sari": "The utility registered an ML-KEM-1024 encryption key on chain, bound to its ML-DSA-87 key by a signed recipient card. I install a meter. The utility signs it in, and the ledger checks that signature with pqcKeyStatus and pqcVerify."
+  },
+  {
+   "id": "seal",
+   "sari": "I seal yesterday. The browser reads the utility's key from the chain, checks the card, and seals 305 bytes of readings into a 2,025-byte envelope. The meter signs it with ML-DSA-87. The chain keeps only the hash."
+  },
+  {
+   "id": "open",
+   "sari": "Now I am the utility. The envelope opens in the browser, the hash matches the ledger, and the meter's signature is valid. Change one bit, and it refuses to open."
+  },
+  {
+   "id": "spy",
+   "sari": "A snoop gets the ledger record and the envelope. Their own key cannot open it."
+  },
+  {
+   "id": "audit",
+   "sari": "The household can let an energy auditor in for one hour. The browser seals the day again to the auditor's registered key, and the household signs the consent on chain. I withdraw it, and the auditor console refuses."
+  },
+  {
+   "id": "close",
+   "sari": "Tirai. Meter readings only your utility can open. Try it at tirai.sasateguh.com.",
+   "baca": "Tirai. Meter readings only your utility can open. Try it at tirai dot sasateguh dot com."
+  }
+ ],
+ "sebut": {
+  "ML-KEM-1024": "M L KEM ten twenty-four",
+  "ML-DSA-87": "M L D S A eighty-seven",
+  "pqcKeyStatus": "P Q C key status",
+  "pqcVerify": "P Q C verify",
+  "QoreChain": "Core Chain",
+  "Tirai": "Tee-rye",
+  "2,025-byte": "two thousand and twenty-five byte",
+  "305": "three hundred and five"
+ }
+}

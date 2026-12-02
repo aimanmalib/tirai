@@ -1,0 +1,92 @@
+{
+  "url": "https://tirai.sasateguh.com",
+  "at": "2026-12-02T11:37:52.674Z",
+  "scenes": {
+    "hero-open": {
+      "box": {
+        "x": 970,
+        "y": 313,
+        "width": 712,
+        "height": 447
+      }
+    },
+    "hero-drawn": {
+      "box": {
+        "x": 970,
+        "y": 313,
+        "width": 712,
+        "height": 447
+      }
+    },
+    "install": {
+      "box": {
+        "x": 237,
+        "y": 466,
+        "width": 1445,
+        "height": 300
+      },
+      "tx": "/go/tx/0xb9b555fe4a521046081a7e7cb4d2f05e5546f6c6b1999877a3f80583f4ef5463"
+    },
+    "seal": {
+      "box": {
+        "x": 237,
+        "y": 449,
+        "width": 1445,
+        "height": 790
+      },
+      "sizes": "305 bytes of readings became 2025 bytes of envelope.",
+      "tx": "/go/tx/0x3ae0699f01351c885611babd3450a3e6b843bb51c64afc9a91314a3081e6212c"
+    },
+    "open": {
+      "box": {
+        "x": 336,
+        "y": 816,
+        "width": 1347,
+        "height": 35
+      }
+    },
+    "tamper": {
+      "box": {
+        "x": 336,
+        "y": 976,
+        "width": 997,
+        "height": 35
+      },
+      "text": "Refused: one changed bit and the envelope no longer opens (DECRYPTION_FAILED)."
+    },
+    "spy": {
+      "box": {
+        "x": 237,
+        "y": 290,
+        "width": 1445,
+        "height": 562
+      },
+      "text": "Cannot open: this key is not one of the keys the envelope was sealed to (NOT_A_RECIPIENT)."
+    },
+    "audit": {
+      "box": {
+        "x": 237,
+        "y": 418,
+        "width": 1445,
+        "height": 790
+      },
+      "tx": "/go/tx/0xf1353d1876d35e8333a289bed4a8127ffe315e648b647878158cc9a9bfb576ad"
+    },
+    "revoked": {
+      "box": {
+        "x": 336,
+        "y": 940,
+        "width": 997,
+        "height": 35
+      }
+    },
+    "how": {
+      "box": {
+        "x": 237,
+        "y": 397,
+        "width": 1445,
+        "height": 607
+      }
+    }
+  }
+}
