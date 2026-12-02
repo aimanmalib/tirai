@@ -59,7 +59,7 @@ Langkah penuh untuk salinan sendiri di testnet ada dalam [README bahasa Inggeris
 
 ## Ujian
 
-34 ujian Foundry (31 unit, 3 fuzz), 4 invarian, 22 ujian vitest, dan 2 ujian Playwright bagi setiap pelayar (Chromium
+34 ujian Foundry (31 unit, 3 fuzz), 4 invarian, 24 ujian vitest, dan 2 ujian Playwright bagi setiap pelayar (Chromium
 dan WebKit iPhone 13). Ujian rantai Playwright menekan seluruh laluan demo dengan transaksi sebenar.
 
 ## Had

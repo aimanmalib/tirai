@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { keccak256 } from "viem";
-import { pqSign, pqVerify } from "@qorechain/qoresign";
+import { pqSign } from "@qorechain/qoresign";
+import { mldsa87 } from "@qorechain/pqc";
 import { envelopeFromText, envelopeToText, generateSealKeys, open, parseEnvelope, sealKeysFromSeed } from "@qorechain/qoreseal";
 import { sealToAddresses } from "@qorechain/qoreseal/network";
 import {
@@ -91,7 +92,8 @@ export function App() {
     const day = decodeReadings(open({ chainId: CHAIN_ID, purpose: PURPOSE_READING, envelope, keys: sealKeysFromSeed(fromHexStr(k.seed)) }));
     const onChain = await ledgerRead<string>("readings", [latest.meterId, BigInt(latest.day)]);
     const hash = keccak256(envelope);
-    const sigOk = pqVerify(fromHexStr(latest.meterKey), fromHexStr(readingMessage(cfg.evmChainId, cfg.ledger, latest.meterId as `0x${string}`, latest.day, hash)), fromHexStr(latest.sig));
+    // Checked with @qorechain/pqc, a second ML-DSA-87 implementation from the one (QoreSign) that signed it.
+    const sigOk = mldsa87.verify(fromHexStr(latest.meterKey), fromHexStr(readingMessage(cfg.evmChainId, cfg.ledger, latest.meterId as `0x${string}`, latest.day, hash)), fromHexStr(latest.sig));
     setOpened({ day, hashOk: onChain.toLowerCase() === hash.toLowerCase(), sigOk });
   });
 

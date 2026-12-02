@@ -32,6 +32,9 @@ importers:
       '@qorechain/evm':
         specifier: 0.14.0
         version: 0.14.0(viem@2.57.20(typescript@7.0.2))
+      '@qorechain/pqc':
+        specifier: 0.2.3
+        version: 0.2.3
       '@qorechain/qoreseal':
         specifier: 0.1.0
         version: 0.1.0

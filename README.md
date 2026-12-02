@@ -138,6 +138,7 @@ runs low. Writes are limited per visitor and per day ([`config/limits.json`](con
 | `@qorechain/qoresign` | ML-DSA-87 keys and signatures in the browser and the scripts, hybrid transaction signing |
 | `@qorechain/sdk` | unified accounts, ML-DSA-87 registration, EVM window messages |
 | `@qorechain/evm` | EVM window status and cost |
+| `@qorechain/pqc` | a second ML-DSA-87 implementation: the utility console and `pnpm verify` re-check every meter signature with it (`mldsa87.verify`, `batchVerify`), separately from QoreSign, which signs |
 | `pqcVerify` (`0x…0a01`) and `pqcKeyStatus` (`0x…0a02`) | [`contracts/src/lib/Pqc.sol`](contracts/src/lib/Pqc.sol), called from `enrol`, `commit`, `grant`, `revoke` and the constructor |
 | Scoped EVM window | the relay's window lists only TiraiLedger in `allowed_targets` ([`src/server/chain.ts`](src/server/chain.ts)) |
 
@@ -172,7 +173,7 @@ TIRAI_ACCOUNTS=$PWD/state/accounts.json pnpm start   # site and relay on http://
 | --- | --- | --- |
 | Foundry unit and fuzz tests | 34 (31 unit, 3 fuzz with 512 runs each) | `cd contracts && forge test` |
 | Foundry invariants | 4, driven by a handler that sends valid and forged commits | same |
-| vitest (shared code, relay, server, relay lie) | 22 | `pnpm test` |
+| vitest (shared code, relay, server, relay lie, two ML-DSA-87 implementations) | 24 | `pnpm test` |
 | Playwright (Chromium and WebKit iPhone 13) | 2 tests per browser; the chain test sends real transactions and runs only with `TIRAI_E2E_CHAIN=1` | `pnpm playwright test` |
 
 The invariants check that no forged reading is ever accepted, that each meter's day count matches the accepted

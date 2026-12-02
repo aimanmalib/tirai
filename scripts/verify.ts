@@ -7,7 +7,7 @@
 // SITE (default https://tirai.sasateguh.com) gives the envelopes; the chain gives everything they are checked against.
 import { readFileSync } from "node:fs";
 import { createPublicClient, http, keccak256, type Hex } from "viem";
-import { pqVerify } from "@qorechain/qoresign";
+import { batchVerify, mldsa87 } from "@qorechain/pqc";
 import { fetchPqKeyStatus } from "@qorechain/qoresign/network";
 import { envelopeFromText, verifyRecipientCard } from "@qorechain/qoreseal";
 import { fetchKemKey } from "@qorechain/qoreseal/network";
@@ -40,15 +40,19 @@ const feed = await (await fetch(`${site}/api/feed`)).json() as {
   readings: { meterId: Hex; meterKey: Hex; day: number; envelope: string; sig: Hex }[];
   grants: { grantId: number; envelope: string }[];
 };
+const sigItems: { publicKey: Uint8Array; message: Uint8Array; signature: Uint8Array }[] = [];
 for (const r of feed.readings) {
   const env = envelopeFromText(r.envelope);
   const hash = keccak256(env);
   const onChain = (await pub.readContract({ address: ledger, abi, functionName: "readings", args: [r.meterId, BigInt(r.day)] })) as Hex;
   check(onChain.toLowerCase() === hash.toLowerCase(), `meter ${r.meterId.slice(0, 10)}… day ${r.day}: envelope hash is the one on chain`);
   const msg = readingMessage(cfg.evmChainId, ledger, r.meterId, r.day, hash);
-  check(keccak256(fromHexStr(r.meterKey)) === r.meterId && pqVerify(fromHexStr(r.meterKey), fromHexStr(msg), fromHexStr(r.sig)),
-    `meter ${r.meterId.slice(0, 10)}… day ${r.day}: ML-DSA-87 signature verifies`);
+  check(keccak256(fromHexStr(r.meterKey)) === r.meterId, `meter ${r.meterId.slice(0, 10)}… day ${r.day}: meter id is the hash of its key`);
+  sigItems.push({ publicKey: fromHexStr(r.meterKey), message: fromHexStr(msg), signature: fromHexStr(r.sig) });
 }
+// Every meter signature at once, with @qorechain/pqc (a second ML-DSA-87 implementation from the signer's QoreSign).
+const firstBad = batchVerify(mldsa87, sigItems);
+check(firstBad === -1, `${sigItems.length} meter ML-DSA-87 signatures verify (@qorechain/pqc batchVerify)${firstBad >= 0 ? `: #${firstBad} fails` : ""}`);
 for (const g of feed.grants) {
   const rec = (await pub.readContract({ address: ledger, abi, functionName: "grants", args: [BigInt(g.grantId)] })) as { envelopeHash: Hex };
   check(rec.envelopeHash.toLowerCase() === keccak256(envelopeFromText(g.envelope)).toLowerCase(), `grant ${g.grantId}: audit envelope hash is the one on chain`);
