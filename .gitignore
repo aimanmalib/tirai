@@ -1,0 +1,26 @@
+# Internal notes (never public)
+/dalaman/
+/docs/hantar/
+/NEXT.md
+/02-DECISIONS.md
+/CLAUDE.md
+/CLAUDE.local.md
+/.claude/
+/.autopilot/
+# Secrets
+.env*
+!.env.example
+state/
+# Build and test output
+node_modules/
+dist/
+contracts/out/
+contracts/cache/
+test-results/
+playwright-report/
+coverage/
+*.log
+/video/*
+!/video/README.md
+deploy/hos.env
+deploy/*_TAG
