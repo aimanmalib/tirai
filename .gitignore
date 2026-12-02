@@ -31,3 +31,4 @@ coverage/
 deploy/hos.env
 deploy/*_TAG
 dist-server/
+deploy/.funds-state

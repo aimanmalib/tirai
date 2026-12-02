@@ -120,3 +120,30 @@ describe("explorer links", () => {
     expect(bad.status).toBe(200); // not a hash: falls through to the page
   });
 });
+
+describe("relay floor", () => {
+  it("refuses writes with relay-paused and reports it in the config", async () => {
+    const d = mkdtempSync(join(tmpdir(), "tirai-floor-"));
+    mkdirSync(join(d, "static"));
+    writeFileSync(join(d, "static", "index.html"), "x");
+    const calls: string[] = [];
+    const handle = createApp({
+      relay: { async enrol() { calls.push("enrol"); throw new Error("must not run"); } } as never,
+      store: new Store(join(d, "data")),
+      limiter: new RateLimiter({ perIpWrites: 5, perIpWindowMinutes: 10, dailyWrites: 100, commitsPerMeter: 2 }, () => NOW),
+      publicConfig: {}, auditor: "0x0000000000000000000000000000000000000001", staticDir: join(d, "static"),
+      limits: { commitsPerMeter: 2, maxEnvelopeBytes: 16384, grantMaxSeconds: 86400 },
+      funds: async () => ({ paused: true, balanceQor: 0.4 }),
+    });
+    const srv = createServer((q, s) => void handle(q, s));
+    await new Promise<void>((r) => srv.listen(0, "127.0.0.1", r));
+    const b = `http://127.0.0.1:${(srv.address() as { port: number }).port}`;
+    const r = await fetch(`${b}/api/enrol`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ meterKey: KEY, householdKeyHash: "0x" + "33".repeat(32) }) });
+    expect(r.status).toBe(503);
+    expect((await r.json()).error).toBe("relay-paused");
+    expect(calls).toEqual([]);
+    expect((await (await fetch(`${b}/api/config`)).json()).relayStatus).toEqual({ paused: true, balanceQor: 0.4 });
+    srv.close();
+    rmSync(d, { recursive: true, force: true });
+  });
+});

@@ -15,6 +15,8 @@ export interface AppDeps {
   store: Store;
   limiter: RateLimiter;
   publicConfig: Record<string, unknown>;
+  /** The relay's balance check: when it says paused, writes are refused with a clear reason. */
+  funds?: () => Promise<{ paused: boolean; balanceQor: number | null }>;
   /** REST base used to find the Cosmos transaction that carried an EVM hash (explorer links). */
   rest?: string;
   explorerTx?: string;
@@ -91,7 +93,10 @@ export function createApp(d: AppDeps) {
   const index = () => join(d.staticDir, "index.html");
 
   async function api(req: IncomingMessage, res: ServerResponse, path: string) {
-    if (req.method === "GET" && path === "/api/config") return json(res, 200, { ...d.publicConfig, counts: d.store.counts() });
+    if (req.method === "GET" && path === "/api/config") {
+      const f = d.funds ? await d.funds() : { paused: false, balanceQor: null };
+      return json(res, 200, { ...d.publicConfig, counts: d.store.counts(), relayStatus: f });
+    }
     if (req.method === "GET" && path === "/api/feed") return json(res, 200, { readings: d.store.readings(30), grants: d.store.grants(30) });
     const m = /^\/api\/meter\/(0x[0-9a-f]{64})$/.exec(path);
     if (req.method === "GET" && m) {
@@ -100,6 +105,9 @@ export function createApp(d: AppDeps) {
     if (req.method !== "POST") return json(res, 404, { error: "not found" });
 
     const body = await readBody(req);
+    if (d.funds && (await d.funds()).paused) {
+      return json(res, 503, { error: "relay-paused" });
+    }
     const why = d.limiter.take(ipOf(req));
     if (why) return json(res, 429, { error: why });
     const at = new Date(now()).toISOString();

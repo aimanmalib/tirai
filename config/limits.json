@@ -4,5 +4,8 @@
   "dailyWrites": 240,
   "commitsPerMeter": 3,
   "maxEnvelopeBytes": 16384,
-  "grantMaxSeconds": 86400
+  "grantMaxSeconds": 86400,
+  "relayFloorQor": 1.5,
+  "fundsCheckSeconds": 60,
+  "relayWarnQor": 5
 }

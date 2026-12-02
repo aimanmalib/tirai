@@ -20,7 +20,25 @@ const log = (l: string) => console.log(`${new Date().toISOString()} ${l}`);
 const { relay } = await buildRelay(cfg, abi as any, accounts, log);
 const auditor = evmOfQor(cfg.auditor);
 
+// The relay's balance, read from the public REST API at most once per fundsCheckSeconds. Below relayFloorQor the
+// demo stops sending (and says so) instead of failing transaction by transaction.
+let fundsAt = 0;
+let fundsCache: { paused: boolean; balanceQor: number | null } = { paused: false, balanceQor: null };
+async function funds() {
+  if (Date.now() - fundsAt < limits.fundsCheckSeconds * 1000) return fundsCache;
+  fundsAt = Date.now();
+  try {
+    const r = await fetch(`${cfg.rest}/cosmos/bank/v1beta1/balances/${cfg.relay}/by_denom?denom=uqor`);
+    const b = Number(((await r.json()) as { balance?: { amount?: string } }).balance?.amount ?? NaN) / 1e6;
+    if (Number.isFinite(b)) fundsCache = { paused: b < limits.relayFloorQor, balanceQor: Math.round(b * 100) / 100 };
+  } catch {
+    /* keep the last answer: a REST hiccup must not pause the demo */
+  }
+  return fundsCache;
+}
+
 const app = createApp({
+  funds,
   relay,
   store: new Store(process.env.TIRAI_DATA ?? resolve(root, "state/data")),
   limiter: new RateLimiter(limits),
@@ -32,7 +50,7 @@ const app = createApp({
   publicConfig: {
     chainId: cfg.chainId, evmChainId: cfg.evmChainId, rest: cfg.rest, evmRpc: cfg.evmRpc, explorerTx: cfg.explorerTx,
     ledger: cfg.ledger, deployBlock: cfg.deployBlock, utility: cfg.utility, auditor: cfg.auditor, auditorEvm: auditor, relay: cfg.relay,
-    limits: { commitsPerMeter: limits.commitsPerMeter, grantMaxSeconds: limits.grantMaxSeconds },
+    limits: { commitsPerMeter: limits.commitsPerMeter, grantMaxSeconds: limits.grantMaxSeconds, relayFloorQor: limits.relayFloorQor },
   },
   log,
 });

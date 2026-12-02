@@ -16,6 +16,7 @@ export interface PublicConfig {
   relay: string;
   limits: { commitsPerMeter: number; grantMaxSeconds: number };
   counts?: Record<string, number>;
+  relayStatus?: { paused: boolean; balanceQor: number | null };
 }
 
 let cfgPromise: Promise<PublicConfig> | undefined;
