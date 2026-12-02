@@ -1,0 +1,38 @@
+// The Tirai server: static site + relay. Reads config/chain.json and config/limits.json; the accounts file path
+// comes from TIRAI_ACCOUNTS (outside the image), envelopes are stored in TIRAI_DATA.
+import { createServer } from "node:http";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import abi from "../shared/ledger-abi.json" with { type: "json" };
+import { createApp } from "./app.js";
+import { buildRelay } from "./chain.js";
+import { loadChainConfig } from "./config.js";
+import { RateLimiter } from "./limits.js";
+import { Store } from "./store.js";
+import { evmOfQor } from "./addr.js";
+
+const root = resolve(process.env.TIRAI_ROOT ?? ".");
+const cfg = loadChainConfig(resolve(root, "config/chain.json"));
+const limits = JSON.parse(readFileSync(resolve(root, "config/limits.json"), "utf8"));
+const accounts = process.env.TIRAI_ACCOUNTS;
+if (!accounts) throw new Error("TIRAI_ACCOUNTS is not set");
+const log = (l: string) => console.log(`${new Date().toISOString()} ${l}`);
+const { relay } = await buildRelay(cfg, abi as any, accounts, log);
+const auditor = evmOfQor(cfg.auditor);
+
+const app = createApp({
+  relay,
+  store: new Store(process.env.TIRAI_DATA ?? resolve(root, "state/data")),
+  limiter: new RateLimiter(limits),
+  auditor,
+  staticDir: resolve(root, process.env.TIRAI_STATIC ?? "dist"),
+  limits,
+  publicConfig: {
+    chainId: cfg.chainId, evmChainId: cfg.evmChainId, rest: cfg.rest, evmRpc: cfg.evmRpc, explorerTx: cfg.explorerTx,
+    ledger: cfg.ledger, deployBlock: cfg.deployBlock, utility: cfg.utility, auditor: cfg.auditor, auditorEvm: auditor, relay: cfg.relay,
+    limits: { commitsPerMeter: limits.commitsPerMeter, grantMaxSeconds: limits.grantMaxSeconds },
+  },
+  log,
+});
+const port = Number(process.env.PORT ?? 8080);
+createServer((req, res) => void app(req, res)).listen(port, process.env.HOST ?? "127.0.0.1", () => log(`tirai on :${port}`));

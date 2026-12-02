@@ -1,0 +1,8 @@
+{
+  "perIpWrites": 8,
+  "perIpWindowMinutes": 15,
+  "dailyWrites": 240,
+  "commitsPerMeter": 3,
+  "maxEnvelopeBytes": 16384,
+  "grantMaxSeconds": 86400
+}
