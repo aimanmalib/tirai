@@ -43,6 +43,9 @@ No wallet is needed. A relay pays the gas on the testnet, and it never sees a re
    with a link to the explorer. The explorer opens on mainnet: press **Testnet** once at the top of its page.
 3. Read the contract, [`contracts/src/TiraiLedger.sol`](contracts/src/TiraiLedger.sol), and the two recipient cards in
    [`public/cards/`](public/cards/).
+4. You do not have to trust the site: `pnpm install --frozen-lockfile && pnpm verify` needs no key. It checks both
+   accounts' keys and recipient cards on chain, then every sealed day and grant the site lists against the hashes and
+   ML-DSA-87 signatures the chain holds ([`evidence/verify.txt`](evidence/verify.txt) is a run).
 
 The same path runs as a browser test, [`e2e/flow.e2e.ts`](e2e/flow.e2e.ts), which passed against the live site in
 WebKit with an iPhone 13 profile and against a local server in Chromium on 2 December 2026.

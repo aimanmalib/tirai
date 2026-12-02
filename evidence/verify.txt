@@ -1,0 +1,16 @@
+# pnpm verify, 2026-12-02 11:47 UTC, commit 959d6f1
+$ tsx scripts/verify.ts
+ok   utility qor1zde7r3vz8ml578j63grvg0henwgp7ulkat7l54: ML-DSA-87 key registered
+ok   utility: ML-KEM-1024 key registered (1568 bytes)
+ok   utility: recipient card verifies against both keys on chain
+ok   auditor qor1q6u6znuz48yr8ltp4p7v9f3j2zwh2m7hrpu4cf: ML-DSA-87 key registered
+ok   auditor: ML-KEM-1024 key registered (1568 bytes)
+ok   auditor: recipient card verifies against both keys on chain
+ok   meter 0x08290060… day 20788: envelope hash is the one on chain
+ok   meter 0x08290060… day 20788: ML-DSA-87 signature verifies
+ok   meter 0x168b3c1d… day 20788: envelope hash is the one on chain
+ok   meter 0x168b3c1d… day 20788: ML-DSA-87 signature verifies
+ok   grant 3: audit envelope hash is the one on chain
+ok   grant 2: audit envelope hash is the one on chain
+
+12 of 12 checks passed (2 sealed days, 2 grants, site https://tirai.sasateguh.com, ledger 0xf0bf5d45a474db5ac80eece7cfb154e5d24d90b9)

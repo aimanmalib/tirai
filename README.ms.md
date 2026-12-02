@@ -31,6 +31,8 @@ Dibina untuk **Build Before Q-Day: The QoreChain Developer Fest**, trek Encrypte
    pengintip, beri juruaudit sejam, buka sebagai juruaudit, dan tarik balik. Setiap tulisan ialah transaksi sebenar.
    Penjelajah bermula pada mainnet: tekan **Testnet** sekali di bahagian atas halamannya.
 3. Baca kontrak [`contracts/src/TiraiLedger.sol`](contracts/src/TiraiLedger.sol).
+4. Anda tidak perlu mempercayai laman: `pnpm verify` tanpa kunci menyemak kunci dan kad penerima di rantai, kemudian setiap
+   hari yang dimeterai dan setiap kebenaran berbanding hash dan tandatangan ML-DSA-87 di rantai ([`evidence/verify.txt`](evidence/verify.txt)).
 
 ## Bukti di testnet
 
