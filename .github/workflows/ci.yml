@@ -39,6 +39,7 @@ jobs:
     permissions:
       contents: read
       security-events: write
+      actions: read
     steps:
       - uses: actions/checkout@v4
       - uses: aimanmalib/sisir@c388c037be09aab01d7ed91a37e819c7d759bce0 # v1.0.0
