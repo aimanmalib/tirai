@@ -81,5 +81,6 @@
   ],
   "footer.built": "Dibina untuk Build Before Q-Day, QoreChain Developer Fest, trek Encrypted Apps. Apache-2.0.",
   "footer.ledger": "TiraiLedger di diana",
-  "common.explorerHint": "Pautan transaksi membuka penjelajah QoreChain, yang bermula pada mainnet: tekan Testnet sekali di bahagian atas halamannya."
+  "common.explorerHint": "Pautan transaksi membuka penjelajah QoreChain, yang bermula pada mainnet: tekan Testnet sekali di bahagian atas halamannya.",
+  "footer.video": "Video demo (89 s, narasi klon suara AI pembina)"
 }

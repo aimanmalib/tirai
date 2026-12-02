@@ -282,7 +282,7 @@ export function App() {
       <footer>
         <p>{t("footer.built")}</p>
         <p>
-          <a href="https://github.com/aimanmalib/tirai">{t("nav.code")}</a>
+          <a href="/video/tirai.mp4">{t("footer.video")}</a> · <a href="https://github.com/aimanmalib/tirai">{t("nav.code")}</a>
           {cfg && <> · <a href={`https://explore.qore.network/address/${cfg.ledger}`}>{t("footer.ledger")}: <code>{shortHex(cfg.ledger)}</code></a></>}
         </p>
       </footer>

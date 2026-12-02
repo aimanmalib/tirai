@@ -3,7 +3,7 @@
 <h1 align="center">Tirai</h1>
 
 <p align="center"><b>Meter pintar anda tahu bila anda di rumah. Tirai memeterai setiap bacaan supaya hanya utiliti anda boleh membukanya.</b><br>
-<a href="https://tirai.sasateguh.com/?lang=ms"><b>demo langsung</b></a> · <a href="README.md">English</a> · <a href="AI_USAGE.md">penggunaan AI</a><br>
+<a href="https://tirai.sasateguh.com/?lang=ms"><b>demo langsung</b></a> · <a href="https://tirai.sasateguh.com/video/tirai.mp4"><b>video demo</b></a> · <a href="README.md">English</a> · <a href="AI_USAGE.md">penggunaan AI</a><br>
 Dibina di Malaysia oleh <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 <p align="center"><img src="docs/images/screenshot-mobile-ms.png" width="220" alt="Laman Tirai dalam Bahasa Melayu pada iPhone"></p>
