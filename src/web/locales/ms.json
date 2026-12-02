@@ -86,7 +86,7 @@
   "relay.paused": "Relay demo dijeda: QOR ujiannya di bawah lantai yang mengekalkannya sepanjang penjurian. Setiap larian terdahulu masih di rantai: README menyenaraikan transaksinya, dan `pnpm verify` menyemaknya semula tanpa kunci. Membuka dan menyemak hari yang dimeterai masih berfungsi.",
   "step5.keyNote": "Kunci peranan demo: benih nyahsulit juruaudit diterbitkan supaya anda boleh memainkan peranan juruaudit. Kunci akaun dan identitinya di rantai tidak diterbitkan.",
   "lie.button": "Suruh relay menipu",
-  "lie.body": "Relay menghidang kad palsu untuk utiliti: kunci penyulitannya sendiri, ditandatangani dengan kuncinya sendiri. Jika pelayar mempercayainya, relay boleh membuka bacaan anda.",
+  "lie.body": "Tiada meter diperlukan. Relay menghidang kad penerima sebenar utiliti dengan kunci X25519 relay sendiri ditukar masuk. Pelayar yang menerimanya akan memeterai separuh sampul anda kepada kunci yang relay pegang, bukan utiliti.",
   "lie.refused": "Ditolak sebelum memeterai: kad tidak sepadan dengan kunci tandatangan utiliti di rantai ({reason}). Tiada apa-apa dimeterai atau dihantar.",
   "lie.accepted": "Pelayar menerima kad palsu. Itu satu pepijat."
 }

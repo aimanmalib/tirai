@@ -172,13 +172,25 @@ TIRAI_ACCOUNTS=$PWD/state/accounts.json pnpm start   # site and relay on http://
 | --- | --- | --- |
 | Foundry unit and fuzz tests | 34 (31 unit, 3 fuzz with 512 runs each) | `cd contracts && forge test` |
 | Foundry invariants | 4, driven by a handler that sends valid and forged commits | same |
-| vitest (shared code, relay and server) | 19 | `pnpm test` |
+| vitest (shared code, relay, server, relay lie) | 22 | `pnpm test` |
 | Playwright (Chromium and WebKit iPhone 13) | 2 tests per browser; the chain test sends real transactions and runs only with `TIRAI_E2E_CHAIN=1` | `pnpm playwright test` |
 
 The invariants check that no forged reading is ever accepted, that each meter's day count matches the accepted
 commits, that a meter's last day never moves back or past today, and that enrolments do not change. CI runs the
 contracts, the typecheck, the unit tests, the build and a gitleaks scan of the history on every push, and lints the
 contracts with [Sisir](https://github.com/aimanmalib/sisir).
+
+## Make the relay lie
+
+The relay is the one party every reading passes through, so the site lets you turn it against you. Under step 2,
+**Make the relay lie** asks the relay for the utility's recipient card, and it answers with the real card with its own
+X25519 key swapped in ([`src/server/lie.ts`](src/server/lie.ts)). The browser checks the card against the utility's
+secp256k1 and ML-DSA-87 keys on chain and refuses to seal: `CARD_INVALID`, nothing sealed, nothing sent. The relay
+also cannot swap the ML-KEM-1024 key, because the browser reads that key from the chain's registry itself. Tests:
+[`test/lie.test.ts`](test/lie.test.ts) and the browser test, which presses the button in Chromium and in WebKit on an
+iPhone 13 profile.
+
+<p align="center"><img src="docs/images/relay-lie-mobile.png" width="260" alt="On an iPhone: the Make the relay lie button and the refusal, CARD_INVALID, nothing was sealed or sent"></p>
 
 ## Post-quantum: what is signed, and where
 

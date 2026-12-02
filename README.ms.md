@@ -34,6 +34,13 @@ Dibina untuk **Build Before Q-Day: The QoreChain Developer Fest**, trek Encrypte
 4. Anda tidak perlu mempercayai laman: `pnpm verify` tanpa kunci menyemak kunci dan kad penerima di rantai, kemudian setiap
    hari yang dimeterai dan setiap kebenaran berbanding hash dan tandatangan ML-DSA-87 di rantai ([`evidence/verify.txt`](evidence/verify.txt)).
 
+## Suruh relay menipu
+
+Di bawah langkah 2, butang **Suruh relay menipu** meminta kad penerima utiliti daripada relay, dan relay menjawab dengan kad
+sebenar yang kunci X25519nya ditukar kepada kunci relay. Pelayar menyemak kad dengan kunci secp256k1 dan ML-DSA-87 utiliti
+di rantai dan enggan memeterai (`CARD_INVALID`). Relay juga tidak boleh menukar kunci ML-KEM-1024, kerana pelayar membacanya
+terus dari daftar kunci rantai.
+
 ## Bukti di testnet
 
 TiraiLedger `0xf0bf5d45a474db5ac80eece7cfb154e5d24d90b9` di `qorechain-diana`. Akaun utiliti
@@ -52,7 +59,7 @@ Langkah penuh untuk salinan sendiri di testnet ada dalam [README bahasa Inggeris
 
 ## Ujian
 
-34 ujian Foundry (31 unit, 3 fuzz), 4 invarian, 19 ujian vitest, dan 2 ujian Playwright bagi setiap pelayar (Chromium
+34 ujian Foundry (31 unit, 3 fuzz), 4 invarian, 22 ujian vitest, dan 2 ujian Playwright bagi setiap pelayar (Chromium
 dan WebKit iPhone 13). Ujian rantai Playwright menekan seluruh laluan demo dengan transaksi sebenar.
 
 ## Had

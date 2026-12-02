@@ -95,7 +95,7 @@ h2 { font: 700 clamp(28px, 3.6vw, 42px)/1.05 var(--display); letter-spacing: -0.
 .step:first-child { border-top: 0; }
 .step-n { font: 700 40px/1 var(--display); color: var(--curtain); letter-spacing: -0.04em; }
 .step.is-done .step-n { color: var(--pass); }
-.step.is-locked .step-body > :not(h3):not(p) { opacity: 0.55; }
+.step.is-locked .step-body > :not(h3):not(p):not(.lie) { opacity: 0.55; }
 .step h3 { font: 700 22px/1.2 var(--display); margin: 2px 0 6px; letter-spacing: -0.01em; }
 .step-body > p { max-width: 68ch; margin: 0 0 14px; }
 .row { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 8px 0; }
