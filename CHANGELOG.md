@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2, 2 December 2026 (UTC)
+
+- When the day's relayed transactions are used up, the site says so in English and Malay and when it starts again, instead of showing a raw error. The relay was funded to the end of judging (16 December).
+
 ## 1.1.1, 2 December 2026 (UTC)
 
 - README in English and Malay: a "Judges in 2 minutes" path and a link line to the demo video (89 s) at the top, and a two-page judge pack, docs/tirai-judges.pdf. No code change.

@@ -24,7 +24,7 @@ Tirai:
 - Konsol utiliti menyahsulit **dalam pelayar**, kemudian menyemak hash di rantai dan tandatangan meter.
 - Isi rumah boleh membenarkan juruaudit tenaga membaca hari tertentu untuk tempoh terhad, dan menarik balik kebenaran itu.
 
-Dibina untuk **Build Before Q-Day: The QoreChain Developer Fest**, trek Encrypted Apps, pada 2 Disember 2026 (UTC). Versi yang dihantar: **1.1.1** (tag git `v1.1.1`, [CHANGELOG](CHANGELOG.md)).
+Dibina untuk **Build Before Q-Day: The QoreChain Developer Fest**, trek Encrypted Apps, pada 2 Disember 2026 (UTC). Versi yang dihantar: **1.1.2** (tag git `v1.1.2`, [CHANGELOG](CHANGELOG.md)).
 
 ## Juri dalam 2 minit
 

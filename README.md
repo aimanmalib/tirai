@@ -32,7 +32,7 @@ Tirai keeps the meter honest and the readings private:
 
 Built for **Build Before Q-Day: The QoreChain Developer Fest**, Encrypted Apps track. I built it during the fest: the
 first commit is [`2b2b6ab`](https://github.com/aimanmalib/tirai/commit/2b2b6ab) on 2 December 2026 (UTC). The
-submitted version is **1.1.1**, git tag [`v1.1.1`](https://github.com/aimanmalib/tirai/releases/tag/v1.1.1) ([CHANGELOG](CHANGELOG.md)).
+submitted version is **1.1.2**, git tag [`v1.1.2`](https://github.com/aimanmalib/tirai/releases/tag/v1.1.2) ([CHANGELOG](CHANGELOG.md)).
 
 <p align="center"><img src="docs/images/screenshot-curtain.png" width="640" alt="The same day after Tirai seals it: a maroon curtain covers the bars, which is what everyone except the utility sees"></p>
 
