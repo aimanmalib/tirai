@@ -1,0 +1,28 @@
+{
+  "ledger": "0xf0bf5d45a474db5ac80eece7cfb154e5d24d90b9",
+  "at": "2026-12-02T11:15:27.429Z",
+  "enrol": {
+    "tx": "0x0eb307c8d296ef38d32caad2beb382a0199d1580babbed4da1864c0aefdb6acc",
+    "block": 11143493,
+    "gasUsed": 750000,
+    "meterId": "0xf03648abd9e989921b6ce9cd45c219da5b6ae508de8f9317f10c08f4c5ca8e1d"
+  },
+  "commit": {
+    "tx": "0xc9706b880d739ba3d196a38a86a0a7831cadcade1e2076db4ca3920bea692e46",
+    "block": 11143495,
+    "gasUsed": 750000,
+    "envelopeHash": "0x867efccf0b2ebba5695314121dfac93e76eaa40f97aea10930d7f751a6a2c8e8",
+    "day": 20788,
+    "envelopeBytes": 2027
+  },
+  "utilityOpened": true,
+  "auditorRefusedBeforeGrant": true,
+  "grant": {
+    "tx": "0x53a201282db15a206fe160c498ba9bc0885e834e3a0749736302d17a704dcbb1",
+    "block": 11143498,
+    "gasUsed": 750000,
+    "envelopeHash": "0xcdb151870f3de45a46faa17a4c3f91d9596269105ad4cb9c3e26cf8040303f2c",
+    "grantId": 0,
+    "expiresAt": 1796213741
+  }
+}

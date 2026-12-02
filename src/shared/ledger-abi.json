@@ -1,0 +1,797 @@
+[
+ {
+  "type": "constructor",
+  "inputs": [
+   {
+    "name": "utility_",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "DAY",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "MAX_GRANT",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "uint64",
+    "internalType": "uint64"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "commit",
+  "inputs": [
+   {
+    "name": "meterKey",
+    "type": "bytes",
+    "internalType": "bytes"
+   },
+   {
+    "name": "day",
+    "type": "uint64",
+    "internalType": "uint64"
+   },
+   {
+    "name": "envelopeHash",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   },
+   {
+    "name": "meterSig",
+    "type": "bytes",
+    "internalType": "bytes"
+   }
+  ],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "enrol",
+  "inputs": [
+   {
+    "name": "meterKey",
+    "type": "bytes",
+    "internalType": "bytes"
+   },
+   {
+    "name": "householdKeyHash",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   },
+   {
+    "name": "utilitySig",
+    "type": "bytes",
+    "internalType": "bytes"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "meterId",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   }
+  ],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "enrolMessage",
+  "inputs": [
+   {
+    "name": "meterId",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   },
+   {
+    "name": "householdKeyHash",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   },
+   {
+    "name": "nonce",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "bytes",
+    "internalType": "bytes"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "enrolNonce",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "grant",
+  "inputs": [
+   {
+    "name": "householdKey",
+    "type": "bytes",
+    "internalType": "bytes"
+   },
+   {
+    "name": "meterId",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   },
+   {
+    "name": "auditor",
+    "type": "address",
+    "internalType": "address"
+   },
+   {
+    "name": "fromDay",
+    "type": "uint64",
+    "internalType": "uint64"
+   },
+   {
+    "name": "toDay",
+    "type": "uint64",
+    "internalType": "uint64"
+   },
+   {
+    "name": "expiresAt",
+    "type": "uint64",
+    "internalType": "uint64"
+   },
+   {
+    "name": "envelopeHash",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   },
+   {
+    "name": "householdSig",
+    "type": "bytes",
+    "internalType": "bytes"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "grantId",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "grantCount",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "grantLive",
+  "inputs": [
+   {
+    "name": "grantId",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "bool",
+    "internalType": "bool"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "grantMessage",
+  "inputs": [
+   {
+    "name": "meterId",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   },
+   {
+    "name": "auditor",
+    "type": "address",
+    "internalType": "address"
+   },
+   {
+    "name": "fromDay",
+    "type": "uint64",
+    "internalType": "uint64"
+   },
+   {
+    "name": "toDay",
+    "type": "uint64",
+    "internalType": "uint64"
+   },
+   {
+    "name": "expiresAt",
+    "type": "uint64",
+    "internalType": "uint64"
+   },
+   {
+    "name": "envelopeHash",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   },
+   {
+    "name": "nonce",
+    "type": "uint64",
+    "internalType": "uint64"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "bytes",
+    "internalType": "bytes"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "grants",
+  "inputs": [
+   {
+    "name": "grantId",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "tuple",
+    "internalType": "struct TiraiLedger.Grant",
+    "components": [
+     {
+      "name": "meterId",
+      "type": "bytes32",
+      "internalType": "bytes32"
+     },
+     {
+      "name": "auditor",
+      "type": "address",
+      "internalType": "address"
+     },
+     {
+      "name": "fromDay",
+      "type": "uint64",
+      "internalType": "uint64"
+     },
+     {
+      "name": "toDay",
+      "type": "uint64",
+      "internalType": "uint64"
+     },
+     {
+      "name": "expiresAt",
+      "type": "uint64",
+      "internalType": "uint64"
+     },
+     {
+      "name": "revoked",
+      "type": "bool",
+      "internalType": "bool"
+     },
+     {
+      "name": "envelopeHash",
+      "type": "bytes32",
+      "internalType": "bytes32"
+     }
+    ]
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "isQuantumReady",
+  "inputs": [
+   {
+    "name": "account",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "bool",
+    "internalType": "bool"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "meterCount",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "meters",
+  "inputs": [
+   {
+    "name": "meterId",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "householdKeyHash",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   },
+   {
+    "name": "lastDay",
+    "type": "uint64",
+    "internalType": "uint64"
+   },
+   {
+    "name": "enrolledAt",
+    "type": "uint64",
+    "internalType": "uint64"
+   },
+   {
+    "name": "dayCount",
+    "type": "uint64",
+    "internalType": "uint64"
+   },
+   {
+    "name": "consentNonce",
+    "type": "uint64",
+    "internalType": "uint64"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "readingMessage",
+  "inputs": [
+   {
+    "name": "meterId",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   },
+   {
+    "name": "day",
+    "type": "uint64",
+    "internalType": "uint64"
+   },
+   {
+    "name": "envelopeHash",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "bytes",
+    "internalType": "bytes"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "readings",
+  "inputs": [
+   {
+    "name": "meterId",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   },
+   {
+    "name": "day",
+    "type": "uint64",
+    "internalType": "uint64"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "revoke",
+  "inputs": [
+   {
+    "name": "householdKey",
+    "type": "bytes",
+    "internalType": "bytes"
+   },
+   {
+    "name": "grantId",
+    "type": "uint256",
+    "internalType": "uint256"
+   },
+   {
+    "name": "householdSig",
+    "type": "bytes",
+    "internalType": "bytes"
+   }
+  ],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "revokeMessage",
+  "inputs": [
+   {
+    "name": "grantId",
+    "type": "uint256",
+    "internalType": "uint256"
+   },
+   {
+    "name": "nonce",
+    "type": "uint64",
+    "internalType": "uint64"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "bytes",
+    "internalType": "bytes"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "utility",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "event",
+  "name": "Committed",
+  "inputs": [
+   {
+    "name": "meterId",
+    "type": "bytes32",
+    "indexed": true,
+    "internalType": "bytes32"
+   },
+   {
+    "name": "day",
+    "type": "uint64",
+    "indexed": true,
+    "internalType": "uint64"
+   },
+   {
+    "name": "envelopeHash",
+    "type": "bytes32",
+    "indexed": false,
+    "internalType": "bytes32"
+   }
+  ],
+  "anonymous": false
+ },
+ {
+  "type": "event",
+  "name": "Enrolled",
+  "inputs": [
+   {
+    "name": "meterId",
+    "type": "bytes32",
+    "indexed": true,
+    "internalType": "bytes32"
+   },
+   {
+    "name": "householdKeyHash",
+    "type": "bytes32",
+    "indexed": false,
+    "internalType": "bytes32"
+   },
+   {
+    "name": "nonce",
+    "type": "uint256",
+    "indexed": false,
+    "internalType": "uint256"
+   }
+  ],
+  "anonymous": false
+ },
+ {
+  "type": "event",
+  "name": "Granted",
+  "inputs": [
+   {
+    "name": "grantId",
+    "type": "uint256",
+    "indexed": true,
+    "internalType": "uint256"
+   },
+   {
+    "name": "meterId",
+    "type": "bytes32",
+    "indexed": true,
+    "internalType": "bytes32"
+   },
+   {
+    "name": "auditor",
+    "type": "address",
+    "indexed": true,
+    "internalType": "address"
+   },
+   {
+    "name": "fromDay",
+    "type": "uint64",
+    "indexed": false,
+    "internalType": "uint64"
+   },
+   {
+    "name": "toDay",
+    "type": "uint64",
+    "indexed": false,
+    "internalType": "uint64"
+   },
+   {
+    "name": "expiresAt",
+    "type": "uint64",
+    "indexed": false,
+    "internalType": "uint64"
+   },
+   {
+    "name": "envelopeHash",
+    "type": "bytes32",
+    "indexed": false,
+    "internalType": "bytes32"
+   }
+  ],
+  "anonymous": false
+ },
+ {
+  "type": "event",
+  "name": "Revoked",
+  "inputs": [
+   {
+    "name": "grantId",
+    "type": "uint256",
+    "indexed": true,
+    "internalType": "uint256"
+   }
+  ],
+  "anonymous": false
+ },
+ {
+  "type": "error",
+  "name": "AlreadyEnrolled",
+  "inputs": [
+   {
+    "name": "meterId",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   }
+  ]
+ },
+ {
+  "type": "error",
+  "name": "AlreadyRevoked",
+  "inputs": [
+   {
+    "name": "grantId",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ]
+ },
+ {
+  "type": "error",
+  "name": "AuditorNotQuantumReady",
+  "inputs": [
+   {
+    "name": "auditor",
+    "type": "address",
+    "internalType": "address"
+   }
+  ]
+ },
+ {
+  "type": "error",
+  "name": "BadExpiry",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "BadKeyLength",
+  "inputs": [
+   {
+    "name": "length",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ]
+ },
+ {
+  "type": "error",
+  "name": "BadKeySignature",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "BadRange",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "BadSignature",
+  "inputs": [
+   {
+    "name": "signer",
+    "type": "address",
+    "internalType": "address"
+   }
+  ]
+ },
+ {
+  "type": "error",
+  "name": "BadSignatureLength",
+  "inputs": [
+   {
+    "name": "length",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ]
+ },
+ {
+  "type": "error",
+  "name": "DayInFuture",
+  "inputs": [
+   {
+    "name": "day",
+    "type": "uint64",
+    "internalType": "uint64"
+   }
+  ]
+ },
+ {
+  "type": "error",
+  "name": "DayNotAfterLast",
+  "inputs": [
+   {
+    "name": "day",
+    "type": "uint64",
+    "internalType": "uint64"
+   },
+   {
+    "name": "lastDay",
+    "type": "uint64",
+    "internalType": "uint64"
+   }
+  ]
+ },
+ {
+  "type": "error",
+  "name": "EmptyEnvelope",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "KeyNotProven",
+  "inputs": [
+   {
+    "name": "account",
+    "type": "address",
+    "internalType": "address"
+   }
+  ]
+ },
+ {
+  "type": "error",
+  "name": "KeyNotRegistered",
+  "inputs": [
+   {
+    "name": "account",
+    "type": "address",
+    "internalType": "address"
+   }
+  ]
+ },
+ {
+  "type": "error",
+  "name": "NotHousehold",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "PqcUnavailable",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "UnknownGrant",
+  "inputs": [
+   {
+    "name": "grantId",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ]
+ },
+ {
+  "type": "error",
+  "name": "UnknownMeter",
+  "inputs": [
+   {
+    "name": "meterId",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   }
+  ]
+ },
+ {
+  "type": "error",
+  "name": "UtilityNotQuantumReady",
+  "inputs": []
+ }
+]

@@ -3,5 +3,21 @@
     "address": "0xf0bf5d45a474db5ac80eece7cfb154e5d24d90b9",
     "deployTx": "0x96042cbc9283046a9eed5417180f0b70042af4c1cc0d1c8417039b4c35550061",
     "deployBlock": 11143391
+  },
+  "chainId": "qorechain-diana",
+  "evmChainId": 9800,
+  "rest": "https://api-testnet.qore.host",
+  "rpc": "https://rpc-testnet.qore.host",
+  "evmRpc": "https://evm-testnet.qore.host",
+  "explorerTx": "https://explore.qore.network/tx/",
+  "utility": "qor1zde7r3vz8ml578j63grvg0henwgp7ulkat7l54",
+  "auditor": "qor1q6u6znuz48yr8ltp4p7v9f3j2zwh2m7hrpu4cf",
+  "relay": "qor178y7v6tm4fltndzm60ld0c88w99xgszl7s2y5f",
+  "window": {
+    "blocks": 17000,
+    "maxTxs": 400,
+    "renewBelowTxs": 4,
+    "renewBelowBlocks": 120,
+    "gasPerTx": 1500000
   }
 }
