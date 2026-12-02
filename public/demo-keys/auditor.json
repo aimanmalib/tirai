@@ -1,0 +1,7 @@
+{
+  "note": "Testnet demo only. Decryption seed of QoreSeal key #0, published on purpose so anyone can play this role.",
+  "address": "qor1q6u6znuz48yr8ltp4p7v9f3j2zwh2m7hrpu4cf",
+  "keyIndex": 0,
+  "seed": "0xd13b52307935bc31cb2217d52eb89f8d2a6d2fea35a50d6e9b742632d0984531",
+  "mlkemPublicKey": "0xfa0b72b2e76eac4543987aa3af403dabd293b7489ea486a819f368318a7eef0c…"
+}

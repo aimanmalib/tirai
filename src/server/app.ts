@@ -15,6 +15,9 @@ export interface AppDeps {
   store: Store;
   limiter: RateLimiter;
   publicConfig: Record<string, unknown>;
+  /** REST base used to find the Cosmos transaction that carried an EVM hash (explorer links). */
+  rest?: string;
+  explorerTx?: string;
   auditor: Addr;
   staticDir: string;
   limits: { commitsPerMeter: number; maxEnvelopeBytes: number; grantMaxSeconds: number };
@@ -181,10 +184,30 @@ export function createApp(d: AppDeps) {
     createReadStream(file).pipe(res);
   }
 
+  // The public explorer's /tx/ page takes the Cosmos hash only; an EVM hash is looked up through the REST index
+  // (pattern from Mentari decision 0033). The query shape is fixed here; visitors only supply a checked hash.
+  const evmToCosmos = new Map<string, string>();
+  async function explorerRedirect(res: ServerResponse, hash: string) {
+    let cosmos = hash.startsWith("0x") ? evmToCosmos.get(hash.toLowerCase()) : hash.toUpperCase();
+    if (!cosmos && d.rest) {
+      const q = encodeURIComponent(`ethereum_tx.ethereumTxHash='${hash.toLowerCase()}'`);
+      const r = await fetch(`${d.rest}/cosmos/tx/v1beta1/txs?query=${q}&limit=1`).catch(() => undefined);
+      if (!r || !r.ok) return json(res, 502, { error: "the chain's REST index did not answer; try again" });
+      const body = (await r.json()) as { tx_responses?: { txhash: string }[] };
+      cosmos = body.tx_responses?.[0]?.txhash;
+      if (cosmos) evmToCosmos.set(hash.toLowerCase(), cosmos);
+    }
+    if (!cosmos) return json(res, 404, { error: "no transaction with that hash on the testnet" });
+    res.writeHead(302, { location: `${d.explorerTx ?? "https://explore.qore.network/tx/"}${cosmos}`, "cache-control": "public, max-age=86400" });
+    res.end();
+  }
+
   return async function handle(req: IncomingMessage, res: ServerResponse) {
     const path = new URL(req.url ?? "/", "http://x").pathname;
     try {
       if (path === "/healthz") return json(res, 200, { ok: true });
+      const go = /^\/go\/tx\/(0x[0-9a-fA-F]{64}|[0-9A-Fa-f]{64})$/.exec(path);
+      if (go) return await explorerRedirect(res, go[1]!);
       if (path.startsWith("/api/")) return await api(req, res, path);
       if (req.method !== "GET" && req.method !== "HEAD") return json(res, 405, { error: "method not allowed" });
       return serveStatic(req, res, path);

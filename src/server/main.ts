@@ -27,6 +27,8 @@ const app = createApp({
   auditor,
   staticDir: resolve(root, process.env.TIRAI_STATIC ?? "dist"),
   limits,
+  rest: cfg.rest,
+  explorerTx: cfg.explorerTx,
   publicConfig: {
     chainId: cfg.chainId, evmChainId: cfg.evmChainId, rest: cfg.rest, evmRpc: cfg.evmRpc, explorerTx: cfg.explorerTx,
     ledger: cfg.ledger, deployBlock: cfg.deployBlock, utility: cfg.utility, auditor: cfg.auditor, auditorEvm: auditor, relay: cfg.relay,

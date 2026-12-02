@@ -79,7 +79,7 @@ for (const role of ["utility", "auditor"] as const) {
   }
   const keys = acc.sealKeys(0);
   const kem = await fetchKemKey({ rest: NET.rest, address: acc.address });
-  if (!(kem.registered && toHex(kem.publicKey) === toHex(keys.mlkemPublicKey))) {
+  if (!(kem.registered && kem.publicKey && toHex(kem.publicKey) === toHex(keys.mlkemPublicKey))) {
     log[`${role}KemKey`] = await sendSeal(acc, [buildRegisterKemKeyMessage({ sender: acc.address, mlkemPublicKey: keys.mlkemPublicKey })], "hybrid");
     console.log(`${role} ML-KEM-1024 key: ${log[`${role}KemKey`]}`);
   }

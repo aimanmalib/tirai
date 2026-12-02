@@ -109,3 +109,14 @@ describe("rate limiter", () => {
     expect(l.take("c")).toBeUndefined();
   });
 });
+
+describe("explorer links", () => {
+  it("sends a Cosmos hash straight to the explorer and refuses junk", async () => {
+    const h = "A".repeat(64);
+    const r = await fetch(`${base}/go/tx/${h}`, { redirect: "manual" });
+    expect(r.status).toBe(302);
+    expect(r.headers.get("location")).toContain(h);
+    const bad = await fetch(`${base}/go/tx/0x1234`, { redirect: "manual" });
+    expect(bad.status).toBe(200); // not a hash: falls through to the page
+  });
+});
