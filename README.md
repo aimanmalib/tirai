@@ -2,13 +2,15 @@
 
 <h1 align="center">Tirai</h1>
 
-<p align="center"><a href="https://github.com/aimanmalib/tirai/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/tirai/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="https://github.com/aimanmalib/tirai/blob/main/LICENSE"><img src="https://img.shields.io/github/license/aimanmalib/tirai" alt="Licence: Apache-2.0"></a> <img src="https://img.shields.io/badge/QoreChain-Diana%20testnet-7a1f3d" alt="QoreChain Diana testnet"></p>
+<p align="center"><a href="https://github.com/aimanmalib/tirai/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/tirai/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="https://github.com/aimanmalib/tirai/actions/workflows/hostile.yml"><img src="https://github.com/aimanmalib/tirai/actions/workflows/hostile.yml/badge.svg" alt="Hostile calls, hourly"></a> <a href="https://github.com/aimanmalib/tirai/blob/main/LICENSE"><img src="https://img.shields.io/github/license/aimanmalib/tirai" alt="Licence: Apache-2.0"></a> <img src="https://img.shields.io/badge/QoreChain-Diana%20testnet-7a1f3d" alt="QoreChain Diana testnet"></p>
 
 <p align="center"><b>Your smart meter knows when you are home. Tirai seals every reading so only your utility can open it.</b> · <i>Meter pintar anda tahu bila anda di rumah. Tirai memeterai setiap bacaan supaya hanya utiliti anda boleh membukanya.</i><br>
 <a href="https://tirai.sasateguh.com"><b>live demo</b></a> · <a href="https://tirai.sasateguh.com/video/tirai.mp4"><b>demo video</b></a> · <a href="#judges-in-2-minutes">judges in 2 minutes</a> · <a href="#proof-on-testnet">proof on testnet</a> · <a href="#encrypted-apps-track-requirements">track requirements</a> · <a href="#run-it">run it</a> · <a href="#limits">limits</a> · <a href="AI_USAGE.md">AI usage</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 <p align="center"><a href="https://tirai.sasateguh.com/video/tirai.mp4"><b>▶︎ demo video, 89 s</b></a> · <a href="docs/tirai-judges.pdf"><b>judge pack (PDF, 2 pages)</b></a> · <a href="https://tirai.sasateguh.com"><b>live demo, no wallet</b></a> · <a href="#judges-in-2-minutes"><b>judges in 2 minutes</b></a></p>
+
+<p align="center"><b>1,040 hostile calls against the live contract, 0 accepted</b> (simulated with eth_call, <a href="evidence/adversarial-2026-12-02.json">evidence</a>; 60 more every hour in CI, <a href="#hostile-calls-against-the-live-contract">how</a>)</p>
 
 <p align="center"><img src="docs/images/screenshot-desktop.png" width="640" alt="The Tirai home page: the headline, and one day of half-hourly readings from a simulated home with the empty hours shaded"> <img src="docs/images/screenshot-mobile-ms.png" width="180" alt="The same page in Malay on an iPhone"></p>
 
@@ -32,7 +34,7 @@ Tirai keeps the meter honest and the readings private:
 
 Built for **Build Before Q-Day: The QoreChain Developer Fest**, Encrypted Apps track. I built it during the fest: the
 first commit is [`2b2b6ab`](https://github.com/aimanmalib/tirai/commit/2b2b6ab) on 2 December 2026 (UTC). The
-submitted version is **1.1.3**, git tag [`v1.1.3`](https://github.com/aimanmalib/tirai/releases/tag/v1.1.3) ([CHANGELOG](CHANGELOG.md)).
+submitted version is **1.2.0**, git tag [`v1.2.0`](https://github.com/aimanmalib/tirai/releases/tag/v1.2.0) ([CHANGELOG](CHANGELOG.md)).
 
 <p align="center"><img src="docs/images/screenshot-curtain.png" width="640" alt="The same day after Tirai seals it: a maroon curtain covers the bars, which is what everyone except the utility sees"></p>
 
@@ -78,6 +80,21 @@ The constructor of TiraiLedger refuses a utility without a possession-proven ML-
 shows that `pqcKeyStatus` found the utility's key on chain. In the first run a 307-byte day of readings became a
 2,027-byte envelope ([`evidence/proof-2026-12-02T11-15-27-429Z.json`](evidence/proof-2026-12-02T11-15-27-429Z.json),
 the envelope itself is next to it).
+
+## Hostile calls against the live contract
+
+[`scripts/hostile.ts`](scripts/hostile.ts) takes every write TiraiLedger has accepted on the testnet and turns it into
+attacks: replays, signatures with one bit flipped, real signatures moved to another day or meter, 65-byte classical
+signatures where ML-DSA-87 is required, strangers' household keys, auditors with no post-quantum key, days in the
+future, consents beyond the range or the 30-day limit. Each attempt is an `eth_call`, a simulation against the live
+contract at the current block: nothing is broadcast and no key is needed, so anyone can run `pnpm hostile`. Each must be
+refused with the error the threat model expects. As a control, real transactions re-simulated at the block before they
+landed must be accepted, which shows the simulation really runs the ML-DSA-87 check.
+
+The run in [`evidence/adversarial-2026-12-02.json`](evidence/adversarial-2026-12-02.json): 1,040 attempts in 20
+classes at block 11162374, 1,040 refused for the expected reason, 0 accepted; control 6 of 6 accepted. The
+[hostile workflow](.github/workflows/hostile.yml) runs 60 more every hour until 16 December 2026 (UTC) and fails if
+one is accepted.
 
 ## Encrypted Apps track requirements
 

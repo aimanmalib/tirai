@@ -321,6 +321,7 @@ export function App() {
           <a href="/video/tirai.mp4">{t("footer.video")}</a> · <a href="https://github.com/aimanmalib/tirai">{t("nav.code")}</a>
           {cfg && <> · <a href={`${cfg.explorerAddress ?? "https://explore.qore.network/address/"}${cfg.ledger}${cfg.explorerQuery ?? "?network=testnet"}`}>{t("footer.ledger")}: <code>{shortHex(cfg.ledger)}</code></a></>}
         </p>
+        <p><a href="https://github.com/aimanmalib/tirai#hostile-calls-against-the-live-contract">{t("footer.hostile")}</a></p>
       </footer>
     </>
   );

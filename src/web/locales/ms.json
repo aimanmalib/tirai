@@ -81,6 +81,7 @@
   ],
   "footer.built": "Dibina untuk Build Before Q-Day, QoreChain Developer Fest, trek Encrypted Apps. Apache-2.0.",
   "footer.ledger": "TiraiLedger di diana",
+  "footer.hostile": "1,040 panggilan bermusuh terhadap kontrak hidup, 0 diterima (disimulasi dengan eth_call; 60 lagi setiap jam dalam CI)",
   "common.explorerHint": "Pautan transaksi membuka penjelajah QoreChain pada testnet.",
   "footer.video": "Video demo (89 s, narasi klon suara AI pembina)",
   "relay.paused": "Relay demo dijeda: QOR ujiannya di bawah lantai yang mengekalkannya sepanjang penjurian. Setiap larian terdahulu masih di rantai: README menyenaraikan transaksinya, dan `pnpm verify` menyemaknya semula tanpa kunci. Membuka dan menyemak hari yang dimeterai masih berfungsi.",

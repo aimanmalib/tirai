@@ -7,6 +7,7 @@ test("page loads in both languages with no console errors", async ({ page }) => 
   await page.goto("/?lang=en");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Your smart meter knows when you are home.");
   await expect(page.locator('a[href*="/address/0x"]')).toHaveAttribute("href", /\?network=testnet$/);
+  await expect(page.getByRole("link", { name: /hostile calls against the live contract, 0 accepted/ })).toBeVisible();
   await page.getByRole("button", { name: "Draw the curtain" }).click();
   await expect(page.getByRole("button", { name: "Open the curtain" })).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("button", { name: "Make the relay lie" }).click();

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0, 2 December 2026 (UTC)
+
+- A hostile campaign against the live TiraiLedger: `pnpm hostile` turns every accepted write into replays, one-bit
+  forgeries, classical-only signatures, strangers' keys, recipients without a post-quantum key and out-of-limit consents,
+  simulated with `eth_call` (no key, nothing broadcast). 1,040 attempts, 1,040 refused for the expected reason, 0 accepted
+  (`evidence/adversarial-2026-12-02.json`). A workflow runs 60 every hour until 16 December and fails if one is accepted.
+  The site's footer links to it. No contract change.
+
 ## 1.1.3, 2 December 2026 (UTC)
 
 - Every explorer link opens the QoreChain explorer on the testnet (`?network=testnet`): the site's transaction links, the ledger link in the footer, every transaction hash in the README's proof table (now clickable) and the judge pack. No contract change.

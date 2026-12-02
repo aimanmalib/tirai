@@ -45,7 +45,7 @@ a{color:#7a1f3d}
 <h2>Check it without trusting the site</h2>
 <p><code>pnpm install --frozen-lockfile &amp;&amp; pnpm verify</code> needs no key: it checks both accounts' keys and cards on chain, then every sealed day and grant against the hashes and ML-DSA-87 signatures the chain holds.</p>
 <h2>Tests</h2>
-<p>34 Foundry tests (31 unit, 3 fuzz) and 4 invariants; 26 vitest tests; Playwright in Chromium and WebKit (iPhone 13), including the full demo path with real testnet transactions. CI runs gitleaks and the Sisir contract lint.</p>
+<p>34 Foundry tests (31 unit, 3 fuzz) and 4 invariants; 26 vitest tests; Playwright in Chromium and WebKit (iPhone 13), including the full demo path with real testnet transactions. CI runs gitleaks and the Sisir contract lint. <b>1,040 hostile calls against the live contract, 0 accepted</b> (forged, replayed, classical-only; simulated with eth_call, <code>pnpm hostile</code>); 60 more every hour in CI.</p>
 <h2>Limits</h2>
 <p>The demo publishes the utility's and auditor's decryption seeds so you can play them; their account keys are not published. Readings are simulated in the browser. Once an auditor has opened a day, the chain cannot take that back. Testnet only.</p>
 <p>Solo builder in Malaysia, built with AI coding agents (AI_USAGE.md in the repo).</p>

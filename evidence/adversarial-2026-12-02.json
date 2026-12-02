@@ -1,0 +1,282 @@
+{
+  "method": "eth_call: each attempt is simulated against the live contract's current state at the block below; nothing is broadcast and no key is used",
+  "network": "qorechain-diana",
+  "evmChainId": 9800,
+  "contract": "0xf0bf5d45a474db5ac80eece7cfb154e5d24d90b9",
+  "block": 11162374,
+  "blockTime": "2026-12-02T18:56:13.000Z",
+  "startedAt": "2026-12-02T18:56:15.439Z",
+  "finishedAt": "2026-12-02T18:57:48.963Z",
+  "commit": "30b824782df1d6a7c1206ad14908e788aa3029f5",
+  "realTransactionsUsedAsMaterial": 43,
+  "attempts": 1040,
+  "refused": 1040,
+  "accepted": 0,
+  "wrongReason": 0,
+  "rpcErrors": 0,
+  "classes": {
+    "replay-enrol": {
+      "attempts": 44,
+      "refused": 44,
+      "accepted": 0,
+      "wrongReason": 0,
+      "rpcError": 0,
+      "reasons": {
+        "AlreadyEnrolled": 44
+      },
+      "why": "send a real enrolment again"
+    },
+    "forged-utility-signature": {
+      "attempts": 44,
+      "refused": 44,
+      "accepted": 0,
+      "wrongReason": 0,
+      "rpcError": 0,
+      "reasons": {
+        "BadSignature": 44
+      },
+      "why": "new meter key, real utility signature with one bit flipped"
+    },
+    "stolen-utility-signature": {
+      "attempts": 44,
+      "refused": 44,
+      "accepted": 0,
+      "wrongReason": 0,
+      "rpcError": 0,
+      "reasons": {
+        "BadSignature": 44
+      },
+      "why": "real utility signature reused for a different meter and household"
+    },
+    "classical-signature-only": {
+      "attempts": 130,
+      "refused": 130,
+      "accepted": 0,
+      "wrongReason": 0,
+      "rpcError": 0,
+      "reasons": {
+        "BadSignatureLength": 130
+      },
+      "why": "enrolment signed with a 65-byte secp256k1-style signature instead of ML-DSA-87"
+    },
+    "malformed-key": {
+      "attempts": 44,
+      "refused": 44,
+      "accepted": 0,
+      "wrongReason": 0,
+      "rpcError": 0,
+      "reasons": {
+        "BadKeyLength": 44
+      },
+      "why": "meter key of the wrong length"
+    },
+    "replay-commit": {
+      "attempts": 44,
+      "refused": 44,
+      "accepted": 0,
+      "wrongReason": 0,
+      "rpcError": 0,
+      "reasons": {
+        "DayNotAfterLast": 44
+      },
+      "why": "send a real sealed day again"
+    },
+    "cross-day-replay": {
+      "attempts": 44,
+      "refused": 44,
+      "accepted": 0,
+      "wrongReason": 0,
+      "rpcError": 0,
+      "reasons": {
+        "BadKeySignature": 44
+      },
+      "why": "real meter signature moved to today"
+    },
+    "tampered-envelope-hash": {
+      "attempts": 44,
+      "refused": 44,
+      "accepted": 0,
+      "wrongReason": 0,
+      "rpcError": 0,
+      "reasons": {
+        "BadKeySignature": 44
+      },
+      "why": "real signature, envelope hash with one bit flipped, sent for today"
+    },
+    "forged-meter-signature": {
+      "attempts": 43,
+      "refused": 43,
+      "accepted": 0,
+      "wrongReason": 0,
+      "rpcError": 0,
+      "reasons": {
+        "BadKeySignature": 43
+      },
+      "why": "real meter signature with one bit flipped, sent for today"
+    },
+    "future-day": {
+      "attempts": 43,
+      "refused": 43,
+      "accepted": 0,
+      "wrongReason": 0,
+      "rpcError": 0,
+      "reasons": {
+        "DayInFuture": 43
+      },
+      "why": "seal a day that has not happened yet"
+    },
+    "unknown-meter": {
+      "attempts": 86,
+      "refused": 86,
+      "accepted": 0,
+      "wrongReason": 0,
+      "rpcError": 0,
+      "reasons": {
+        "UnknownMeter": 86
+      },
+      "why": "a meter the utility never enrolled"
+    },
+    "empty-envelope": {
+      "attempts": 43,
+      "refused": 43,
+      "accepted": 0,
+      "wrongReason": 0,
+      "rpcError": 0,
+      "reasons": {
+        "EmptyEnvelope": 43
+      },
+      "why": "commit a zero envelope hash"
+    },
+    "replay-grant": {
+      "attempts": 43,
+      "refused": 43,
+      "accepted": 0,
+      "wrongReason": 0,
+      "rpcError": 0,
+      "reasons": {
+        "BadExpiry": 39,
+        "BadKeySignature": 4
+      },
+      "why": "send a real consent again"
+    },
+    "forged-household-signature": {
+      "attempts": 43,
+      "refused": 43,
+      "accepted": 0,
+      "wrongReason": 0,
+      "rpcError": 0,
+      "reasons": {
+        "BadKeySignature": 43
+      },
+      "why": "consent with a fresh expiry and the real household signature, one bit flipped"
+    },
+    "not-the-household": {
+      "attempts": 86,
+      "refused": 86,
+      "accepted": 0,
+      "wrongReason": 0,
+      "rpcError": 0,
+      "reasons": {
+        "NotHousehold": 86
+      },
+      "why": "consent signed by a stranger's key"
+    },
+    "recipient-without-pq-key": {
+      "attempts": 43,
+      "refused": 43,
+      "accepted": 0,
+      "wrongReason": 0,
+      "rpcError": 0,
+      "reasons": {
+        "AuditorNotQuantumReady": 43
+      },
+      "why": "grant to an auditor address with no registered ML-DSA-87 key"
+    },
+    "beyond-range": {
+      "attempts": 43,
+      "refused": 43,
+      "accepted": 0,
+      "wrongReason": 0,
+      "rpcError": 0,
+      "reasons": {
+        "BadRange": 43
+      },
+      "why": "consent for days the meter never sealed"
+    },
+    "over-limit-expiry": {
+      "attempts": 43,
+      "refused": 43,
+      "accepted": 0,
+      "wrongReason": 0,
+      "rpcError": 0,
+      "reasons": {
+        "BadExpiry": 43
+      },
+      "why": "consent longer than the contract's maximum"
+    },
+    "replay-revoke": {
+      "attempts": 43,
+      "refused": 43,
+      "accepted": 0,
+      "wrongReason": 0,
+      "rpcError": 0,
+      "reasons": {
+        "AlreadyRevoked": 43
+      },
+      "why": "withdraw an already withdrawn consent again"
+    },
+    "unknown-grant": {
+      "attempts": 43,
+      "refused": 43,
+      "accepted": 0,
+      "wrongReason": 0,
+      "rpcError": 0,
+      "reasons": {
+        "UnknownGrant": 43
+      },
+      "why": "withdraw a consent that does not exist"
+    }
+  },
+  "positiveControl": {
+    "note": "real transactions re-simulated at the block before they landed: must be accepted",
+    "results": [
+      {
+        "fn": "enrol",
+        "block": 11155960,
+        "ok": true,
+        "reason": "accepted"
+      },
+      {
+        "fn": "commit",
+        "block": 11155964,
+        "ok": true,
+        "reason": "accepted"
+      },
+      {
+        "fn": "enrol",
+        "block": 11158681,
+        "ok": true,
+        "reason": "accepted"
+      },
+      {
+        "fn": "commit",
+        "block": 11158685,
+        "ok": true,
+        "reason": "accepted"
+      },
+      {
+        "fn": "enrol",
+        "block": 11159993,
+        "ok": true,
+        "reason": "accepted"
+      },
+      {
+        "fn": "commit",
+        "block": 11159997,
+        "ok": true,
+        "reason": "accepted"
+      }
+    ],
+    "accepted": 6
+  }
+}

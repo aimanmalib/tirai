@@ -8,6 +8,8 @@ Dibina di Malaysia oleh <a href="https://aimanmalib.com">Aiman Malib</a> · <a h
 
 <p align="center"><a href="https://tirai.sasateguh.com/video/tirai.mp4"><b>▶︎ video demo, 89 s</b></a> · <a href="docs/tirai-judges.pdf"><b>pek juri (PDF, 2 halaman, Inggeris)</b></a> · <a href="https://tirai.sasateguh.com/?lang=ms"><b>demo langsung, tanpa dompet</b></a> · <a href="#juri-dalam-2-minit"><b>juri dalam 2 minit</b></a></p>
 
+<p align="center"><b>1,040 panggilan bermusuh terhadap kontrak hidup, 0 diterima</b> (disimulasi dengan eth_call, <a href="evidence/adversarial-2026-12-02.json">bukti</a>; 60 lagi setiap jam dalam CI, <a href="README.md#hostile-calls-against-the-live-contract">cara</a>) <a href="https://github.com/aimanmalib/tirai/actions/workflows/hostile.yml"><img src="https://github.com/aimanmalib/tirai/actions/workflows/hostile.yml/badge.svg" alt="Panggilan bermusuh, setiap jam"></a></p>
+
 <p align="center"><img src="docs/images/screenshot-mobile-ms.png" width="220" alt="Laman Tirai dalam Bahasa Melayu pada iPhone"></p>
 
 Meter pintar melaporkan berapa banyak elektrik rumah guna setiap setengah jam. Lengkung itu peribadi: garis rata dari
@@ -24,7 +26,7 @@ Tirai:
 - Konsol utiliti menyahsulit **dalam pelayar**, kemudian menyemak hash di rantai dan tandatangan meter.
 - Isi rumah boleh membenarkan juruaudit tenaga membaca hari tertentu untuk tempoh terhad, dan menarik balik kebenaran itu.
 
-Dibina untuk **Build Before Q-Day: The QoreChain Developer Fest**, trek Encrypted Apps, pada 2 Disember 2026 (UTC). Versi yang dihantar: **1.1.3** (tag git `v1.1.3`, [CHANGELOG](CHANGELOG.md)).
+Dibina untuk **Build Before Q-Day: The QoreChain Developer Fest**, trek Encrypted Apps, pada 2 Disember 2026 (UTC). Versi yang dihantar: **1.2.0** (tag git `v1.2.0`, [CHANGELOG](CHANGELOG.md)).
 
 ## Juri dalam 2 minit
 
