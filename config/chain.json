@@ -10,6 +10,8 @@
   "rpc": "https://rpc-testnet.qore.host",
   "evmRpc": "https://evm-testnet.qore.host",
   "explorerTx": "https://explore.qore.network/tx/",
+  "explorerAddress": "https://explore.qore.network/address/",
+  "explorerQuery": "?network=testnet",
   "utility": "qor1zde7r3vz8ml578j63grvg0henwgp7ulkat7l54",
   "auditor": "qor1q6u6znuz48yr8ltp4p7v9f3j2zwh2m7hrpu4cf",
   "relay": "qor178y7v6tm4fltndzm60ld0c88w99xgszl7s2y5f",

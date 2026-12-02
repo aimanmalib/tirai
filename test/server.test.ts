@@ -116,6 +116,7 @@ describe("explorer links", () => {
     const r = await fetch(`${base}/go/tx/${h}`, { redirect: "manual" });
     expect(r.status).toBe(302);
     expect(r.headers.get("location")).toContain(h);
+    expect(r.headers.get("location")).toMatch(/\?network=testnet$/);
     const bad = await fetch(`${base}/go/tx/0x1234`, { redirect: "manual" });
     expect(bad.status).toBe(200); // not a hash: falls through to the page
   });

@@ -6,6 +6,7 @@ test("page loads in both languages with no console errors", async ({ page }) => 
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   await page.goto("/?lang=en");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Your smart meter knows when you are home.");
+  await expect(page.locator('a[href*="/address/0x"]')).toHaveAttribute("href", /\?network=testnet$/);
   await page.getByRole("button", { name: "Draw the curtain" }).click();
   await expect(page.getByRole("button", { name: "Open the curtain" })).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("button", { name: "Make the relay lie" }).click();
@@ -28,6 +29,9 @@ test("the full demo path on the testnet", async ({ page }, info) => {
 
   await page.getByRole("button", { name: "Install the meter" }).click();
   await expect(page.getByText("Meter installed")).toBeVisible({ timeout: 90_000 });
+  const txHref = await page.locator('a.tx[href^="/go/tx/"]').first().getAttribute("href");
+  const go = await page.request.get(txHref!, { maxRedirects: 0 });
+  expect(go.headers()["location"]).toMatch(/^https:\/\/explore\.qore\.network\/tx\/[0-9A-F]{64}\?network=testnet$/);
 
   await page.getByRole("button", { name: /^Seal yesterday/ }).click();
   await expect(page.getByText(/bytes of readings became/)).toBeVisible({ timeout: 120_000 });

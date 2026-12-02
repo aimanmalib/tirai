@@ -22,6 +22,8 @@ export interface AppDeps {
   /** REST base used to find the Cosmos transaction that carried an EVM hash (explorer links). */
   rest?: string;
   explorerTx?: string;
+  /** Appended to every explorer link; the explorer opens on mainnet without "?network=testnet". */
+  explorerQuery?: string;
   auditor: Addr;
   staticDir: string;
   limits: { commitsPerMeter: number; maxEnvelopeBytes: number; grantMaxSeconds: number };
@@ -209,7 +211,7 @@ export function createApp(d: AppDeps) {
       if (cosmos) evmToCosmos.set(hash.toLowerCase(), cosmos);
     }
     if (!cosmos) return json(res, 404, { error: "no transaction with that hash on the testnet" });
-    res.writeHead(302, { location: `${d.explorerTx ?? "https://explore.qore.network/tx/"}${cosmos}`, "cache-control": "public, max-age=86400" });
+    res.writeHead(302, { location: `${d.explorerTx ?? "https://explore.qore.network/tx/"}${cosmos}${d.explorerQuery ?? "?network=testnet"}`, "cache-control": "public, max-age=86400" });
     res.end();
   }
 

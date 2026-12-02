@@ -9,6 +9,8 @@ export interface PublicConfig {
   rest: string;
   evmRpc: string;
   explorerTx: string;
+  explorerAddress?: string;
+  explorerQuery?: string;
   ledger: `0x${string}`;
   utility: string;
   auditor: string;

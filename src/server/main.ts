@@ -49,8 +49,10 @@ const app = createApp({
   limits,
   rest: cfg.rest,
   explorerTx: cfg.explorerTx,
+  explorerQuery: cfg.explorerQuery,
   publicConfig: {
     chainId: cfg.chainId, evmChainId: cfg.evmChainId, rest: cfg.rest, evmRpc: cfg.evmRpc, explorerTx: cfg.explorerTx,
+    explorerAddress: cfg.explorerAddress, explorerQuery: cfg.explorerQuery,
     ledger: cfg.ledger, deployBlock: cfg.deployBlock, utility: cfg.utility, auditor: cfg.auditor, auditorEvm: auditor, relay: cfg.relay,
     limits: { commitsPerMeter: limits.commitsPerMeter, grantMaxSeconds: limits.grantMaxSeconds, relayFloorQor: limits.relayFloorQor },
   },

@@ -81,7 +81,7 @@
   ],
   "footer.built": "Built for Build Before Q-Day, the QoreChain Developer Fest, Encrypted Apps track. Apache-2.0.",
   "footer.ledger": "TiraiLedger on diana",
-  "common.explorerHint": "Transaction links open the QoreChain explorer, which starts on mainnet: press Testnet once at the top of its page.",
+  "common.explorerHint": "Transaction links open the QoreChain explorer on the testnet.",
   "footer.video": "Demo video (89 s, narrated by an AI clone of the author's voice)",
   "relay.paused": "The demo relay is paused: its test QOR is below the floor that keeps it running through judging. Every earlier run is still on chain: the README lists the transactions, and `pnpm verify` re-checks them with no key. Opening and checking sealed days still works.",
   "step5.keyNote": "Demo role key: the auditor's decryption seed is published so you can play the auditor. Its account keys and its identity on chain are not published.",

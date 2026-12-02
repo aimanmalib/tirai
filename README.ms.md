@@ -24,7 +24,7 @@ Tirai:
 - Konsol utiliti menyahsulit **dalam pelayar**, kemudian menyemak hash di rantai dan tandatangan meter.
 - Isi rumah boleh membenarkan juruaudit tenaga membaca hari tertentu untuk tempoh terhad, dan menarik balik kebenaran itu.
 
-Dibina untuk **Build Before Q-Day: The QoreChain Developer Fest**, trek Encrypted Apps, pada 2 Disember 2026 (UTC). Versi yang dihantar: **1.1.2** (tag git `v1.1.2`, [CHANGELOG](CHANGELOG.md)).
+Dibina untuk **Build Before Q-Day: The QoreChain Developer Fest**, trek Encrypted Apps, pada 2 Disember 2026 (UTC). Versi yang dihantar: **1.1.3** (tag git `v1.1.3`, [CHANGELOG](CHANGELOG.md)).
 
 ## Juri dalam 2 minit
 
@@ -37,8 +37,8 @@ Langkah penuh menyusul.
 
 1. Buka <https://tirai.sasateguh.com/?lang=ms> dan tekan **Tarik tirai**.
 2. Di bawah **Cuba dalam lima langkah**: pasang meter, meterai semalam, buka dengan kunci utiliti, cuba sebagai
-   pengintip, beri juruaudit sejam, buka sebagai juruaudit, dan tarik balik. Setiap tulisan ialah transaksi sebenar.
-   Penjelajah bermula pada mainnet: tekan **Testnet** sekali di bahagian atas halamannya.
+   pengintip, beri juruaudit sejam, buka sebagai juruaudit, dan tarik balik. Setiap tulisan ialah transaksi sebenar
+   dengan pautan ke penjelajah QoreChain pada testnet.
 3. Baca kontrak [`contracts/src/TiraiLedger.sol`](contracts/src/TiraiLedger.sol).
 4. Anda tidak perlu mempercayai laman: `pnpm verify` tanpa kunci menyemak kunci dan kad penerima di rantai, kemudian setiap
    hari yang dimeterai dan setiap kebenaran berbanding hash dan tandatangan ML-DSA-87 di rantai ([`evidence/verify.txt`](evidence/verify.txt)).
@@ -53,7 +53,7 @@ X25519 sebenar utiliti tanpa kunci peribadi ML-KEM-1024nya, dan sampul kekal ter
 
 ## Bukti di testnet
 
-TiraiLedger `0xf0bf5d45a474db5ac80eece7cfb154e5d24d90b9` di `qorechain-diana`. Akaun utiliti
+TiraiLedger [`0xf0bf5d45a474db5ac80eece7cfb154e5d24d90b9`](https://explore.qore.network/address/0xf0bf5d45a474db5ac80eece7cfb154e5d24d90b9?network=testnet) di `qorechain-diana`. Akaun utiliti
 `qor1zde7r3vz8ml578j63grvg0henwgp7ulkat7l54` dan juruaudit `qor1q6u6znuz48yr8ltp4p7v9f3j2zwh2m7hrpu4cf` mendaftar kunci
 ML-DSA-87 dan ML-KEM-1024. Semua hash transaksi ada dalam [README bahasa Inggeris](README.md#proof-on-testnet) dan [`evidence/`](evidence/).
 

@@ -32,7 +32,7 @@ Tirai keeps the meter honest and the readings private:
 
 Built for **Build Before Q-Day: The QoreChain Developer Fest**, Encrypted Apps track. I built it during the fest: the
 first commit is [`2b2b6ab`](https://github.com/aimanmalib/tirai/commit/2b2b6ab) on 2 December 2026 (UTC). The
-submitted version is **1.1.2**, git tag [`v1.1.2`](https://github.com/aimanmalib/tirai/releases/tag/v1.1.2) ([CHANGELOG](CHANGELOG.md)).
+submitted version is **1.1.3**, git tag [`v1.1.3`](https://github.com/aimanmalib/tirai/releases/tag/v1.1.3) ([CHANGELOG](CHANGELOG.md)).
 
 <p align="center"><img src="docs/images/screenshot-curtain.png" width="640" alt="The same day after Tirai seals it: a maroon curtain covers the bars, which is what everyone except the utility sees"></p>
 
@@ -52,7 +52,7 @@ No wallet is needed. A relay pays the gas on the testnet, and it never sees a re
 1. Open <https://tirai.sasateguh.com> and press **Draw the curtain** to see the idea.
 2. Under **Try it in five steps**: install a meter, seal yesterday, open it with the utility key, try it as a snoop,
    then grant the auditor one hour, open it as the auditor, and withdraw the consent. Each write is a real transaction
-   with a link to the explorer. The explorer opens on mainnet: press **Testnet** once at the top of its page.
+   with a link that opens it in the QoreChain explorer on the testnet.
 3. Read the contract, [`contracts/src/TiraiLedger.sol`](contracts/src/TiraiLedger.sol), and the two recipient cards in
    [`public/cards/`](public/cards/).
 4. You do not have to trust the site: `pnpm install --frozen-lockfile && pnpm verify` needs no key. It checks both
@@ -68,11 +68,11 @@ Network: QoreChain `qorechain-diana` (EVM chain id 9800). Every hash below is in
 
 | What | Address or transaction |
 | --- | --- |
-| TiraiLedger | [`0xf0bf5d45a474db5ac80eece7cfb154e5d24d90b9`](https://explore.qore.network/address/0xf0bf5d45a474db5ac80eece7cfb154e5d24d90b9), deployed in block 11143391, tx `0x96042cbc9283046a9eed5417180f0b70042af4c1cc0d1c8417039b4c35550061` |
-| Utility account | `qor1zde7r3vz8ml578j63grvg0henwgp7ulkat7l54`: ML-DSA-87 key `95A82813E1DF4598DD71E0937181222D88C9790B15E5C9831354AE445593016C`, ML-KEM-1024 key (`MsgRegisterKEMKey`) `F7955EF065E8DEE816620AEB807E03490456D9E608E73B24115CFAFE358A0B92` |
-| Auditor account | `qor1q6u6znuz48yr8ltp4p7v9f3j2zwh2m7hrpu4cf`: ML-DSA-87 key `9F3FCA4063936BEC8F882181617856EA9E504B2D2FD679F02AB8812C9D574279`, ML-KEM-1024 key `ADA11398859FC3FF4F6E6A94688907CC7520F15053C9A7EB4BF9B07ADEF4281E` |
-| Relay account (pays gas) | `qor178y7v6tm4fltndzm60ld0c88w99xgszl7s2y5f`: ML-DSA-87 key `9FB04C2F86AE6E773BC7360754EA59B38566E71E92E02FAAC84E63DDEEA50C4E`, scoped EVM window `669DCB6CE9C84BB40871CA0B66ABAE2DFA0A41C8E16A39920F8FB8E94B6E5371` |
-| First full run ([`scripts/proof.ts`](scripts/proof.ts)) | enrol `0x0eb307c8d296ef38d32caad2beb382a0199d1580babbed4da1864c0aefdb6acc` · commit `0xc9706b880d739ba3d196a38a86a0a7831cadcade1e2076db4ca3920bea692e46` · grant `0x53a201282db15a206fe160c498ba9bc0885e834e3a0749736302d17a704dcbb1` |
+| TiraiLedger | [`0xf0bf5d45a474db5ac80eece7cfb154e5d24d90b9`](https://explore.qore.network/address/0xf0bf5d45a474db5ac80eece7cfb154e5d24d90b9?network=testnet), deployed in block 11143391, tx [`0x96042cbc9283046a9eed5417180f0b70042af4c1cc0d1c8417039b4c35550061`](https://explore.qore.network/tx/0x96042cbc9283046a9eed5417180f0b70042af4c1cc0d1c8417039b4c35550061?network=testnet) |
+| Utility account | `qor1zde7r3vz8ml578j63grvg0henwgp7ulkat7l54`: ML-DSA-87 key registered in [`95A82813E1DF4598DD71E0937181222D88C9790B15E5C9831354AE445593016C`](https://explore.qore.network/tx/95A82813E1DF4598DD71E0937181222D88C9790B15E5C9831354AE445593016C?network=testnet), ML-KEM-1024 key registered (`MsgRegisterKEMKey`) in [`F7955EF065E8DEE816620AEB807E03490456D9E608E73B24115CFAFE358A0B92`](https://explore.qore.network/tx/F7955EF065E8DEE816620AEB807E03490456D9E608E73B24115CFAFE358A0B92?network=testnet) |
+| Auditor account | `qor1q6u6znuz48yr8ltp4p7v9f3j2zwh2m7hrpu4cf`: ML-DSA-87 key registered in [`9F3FCA4063936BEC8F882181617856EA9E504B2D2FD679F02AB8812C9D574279`](https://explore.qore.network/tx/9F3FCA4063936BEC8F882181617856EA9E504B2D2FD679F02AB8812C9D574279?network=testnet), ML-KEM-1024 key registered in [`ADA11398859FC3FF4F6E6A94688907CC7520F15053C9A7EB4BF9B07ADEF4281E`](https://explore.qore.network/tx/ADA11398859FC3FF4F6E6A94688907CC7520F15053C9A7EB4BF9B07ADEF4281E?network=testnet) |
+| Relay account (pays gas) | `qor178y7v6tm4fltndzm60ld0c88w99xgszl7s2y5f`: ML-DSA-87 key registered in [`9FB04C2F86AE6E773BC7360754EA59B38566E71E92E02FAAC84E63DDEEA50C4E`](https://explore.qore.network/tx/9FB04C2F86AE6E773BC7360754EA59B38566E71E92E02FAAC84E63DDEEA50C4E?network=testnet), scoped EVM window opened in [`669DCB6CE9C84BB40871CA0B66ABAE2DFA0A41C8E16A39920F8FB8E94B6E5371`](https://explore.qore.network/tx/669DCB6CE9C84BB40871CA0B66ABAE2DFA0A41C8E16A39920F8FB8E94B6E5371?network=testnet) |
+| First full run ([`scripts/proof.ts`](scripts/proof.ts)) | enrol [`0x0eb307c8d296ef38d32caad2beb382a0199d1580babbed4da1864c0aefdb6acc`](https://explore.qore.network/tx/0x0eb307c8d296ef38d32caad2beb382a0199d1580babbed4da1864c0aefdb6acc?network=testnet) · commit [`0xc9706b880d739ba3d196a38a86a0a7831cadcade1e2076db4ca3920bea692e46`](https://explore.qore.network/tx/0xc9706b880d739ba3d196a38a86a0a7831cadcade1e2076db4ca3920bea692e46?network=testnet) · grant [`0x53a201282db15a206fe160c498ba9bc0885e834e3a0749736302d17a704dcbb1`](https://explore.qore.network/tx/0x53a201282db15a206fe160c498ba9bc0885e834e3a0749736302d17a704dcbb1?network=testnet) |
 
 The constructor of TiraiLedger refuses a utility without a possession-proven ML-DSA-87 key, so the deployment itself
 shows that `pqcKeyStatus` found the utility's key on chain. In the first run a 307-byte day of readings became a

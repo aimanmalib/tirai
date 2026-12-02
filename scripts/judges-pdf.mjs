@@ -5,6 +5,9 @@ const b64 = (p) => readFileSync(p).toString("base64");
 const fam = b64("node_modules/@fontsource/familjen-grotesk/files/familjen-grotesk-latin-700-normal.woff2");
 const atk = b64("node_modules/@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-400-normal.woff2");
 const shot = b64("docs/images/relay-lie-mobile.png");
+const version = JSON.parse(readFileSync("package.json", "utf8")).version;
+const chain = JSON.parse(readFileSync("config/chain.json", "utf8"));
+const tx = (h, label) => `<a href="${chain.explorerTx}${h}${chain.explorerQuery}"><code>${label}</code></a>`;
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:F;font-weight:700;src:url(data:font/woff2;base64,${fam})}
 @font-face{font-family:A;src:url(data:font/woff2;base64,${atk})}
@@ -17,7 +20,7 @@ table{border-collapse:collapse;width:100%;font-size:8.5pt} td{border-top:1px sol
 a{color:#7a1f3d}
 </style></head><body>
 <h1>Tirai</h1>
-<p class="lede">Smart meter readings sealed in your browser so only your utility can open them. Build Before Q-Day, Encrypted Apps track. Version 1.1.1.</p>
+<p class="lede">Smart meter readings sealed in your browser so only your utility can open them. Build Before Q-Day, Encrypted Apps track. Version ${version}.</p>
 <p>Live demo, no wallet: <a href="https://tirai.sasateguh.com">tirai.sasateguh.com</a> · Demo video (89 s): <a href="https://tirai.sasateguh.com/video/tirai.mp4">tirai.sasateguh.com/video/tirai.mp4</a> · Code: <a href="https://github.com/aimanmalib/tirai">github.com/aimanmalib/tirai</a></p>
 <h2>Judges in 2 minutes</h2>
 <ol><li>Open the site. Press <b>Install the meter</b>, then <b>Seal yesterday</b>: two real testnet transactions, about 10 seconds each.</li>
@@ -32,11 +35,12 @@ a{color:#7a1f3d}
 </table>
 <h2>On chain (qorechain-diana)</h2>
 <table>
-<tr><td>TiraiLedger</td><td><code>0xf0bf5d45a474db5ac80eece7cfb154e5d24d90b9</code> (qor17zl463dywnd44jqwannulv25uhfymy9exus4jx)</td></tr>
+<tr><td>TiraiLedger</td><td><a href="${chain.explorerAddress}${chain.ledger.address}${chain.explorerQuery}"><code>${chain.ledger.address}</code></a> (qor17zl463dywnd44jqwannulv25uhfymy9exus4jx)</td></tr>
 <tr><td>Relay</td><td><code>qor178y7v6tm4fltndzm60ld0c88w99xgszl7s2y5f</code></td></tr>
-<tr><td>Utility</td><td><code>qor1zde7r3vz8ml578j63grvg0henwgp7ulkat7l54</code>, ML-KEM-1024 key tx <code>F7955EF0…0B92</code></td></tr>
-<tr><td>Auditor</td><td><code>qor1q6u6znuz48yr8ltp4p7v9f3j2zwh2m7hrpu4cf</code>, ML-KEM-1024 key tx <code>ADA11398…281E</code></td></tr>
+<tr><td>Utility</td><td><code>qor1zde7r3vz8ml578j63grvg0henwgp7ulkat7l54</code>, ML-KEM-1024 key tx ${tx("F7955EF065E8DEE816620AEB807E03490456D9E608E73B24115CFAFE358A0B92", "F7955EF0…0B92")}</td></tr>
+<tr><td>Auditor</td><td><code>qor1q6u6znuz48yr8ltp4p7v9f3j2zwh2m7hrpu4cf</code>, ML-KEM-1024 key tx ${tx("ADA11398859FC3FF4F6E6A94688907CC7520F15053C9A7EB4BF9B07ADEF4281E", "ADA11398…281E")}</td></tr>
 </table>
+<p>Every link opens the QoreChain explorer on the testnet; the full list of transactions is in the README.</p>
 <div class="row"><div>
 <h2>Check it without trusting the site</h2>
 <p><code>pnpm install --frozen-lockfile &amp;&amp; pnpm verify</code> needs no key: it checks both accounts' keys and cards on chain, then every sealed day and grant against the hashes and ML-DSA-87 signatures the chain holds.</p>

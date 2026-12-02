@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.3, 2 December 2026 (UTC)
+
+- Every explorer link opens the QoreChain explorer on the testnet (`?network=testnet`): the site's transaction links, the ledger link in the footer, every transaction hash in the README's proof table (now clickable) and the judge pack. No contract change.
+
 ## 1.1.2, 2 December 2026 (UTC)
 
 - When the day's relayed transactions are used up, the site says so in English and Malay and when it starts again, instead of showing a raw error. The relay was funded to the end of judging (16 December).
