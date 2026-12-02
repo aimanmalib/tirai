@@ -45,3 +45,5 @@ jobs:
       - uses: aimanmalib/sisir@c388c037be09aab01d7ed91a37e819c7d759bce0 # v1.0.0
         with:
           paths: contracts/src contracts/src/lib
+          # Code scanning needs a public repository (or GitHub Advanced Security); lint and fail either way.
+          upload-sarif: ${{ github.event.repository.private == false }}
