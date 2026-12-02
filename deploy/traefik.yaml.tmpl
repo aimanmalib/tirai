@@ -1,0 +1,32 @@
+# Route for the public host name to the tirai container (filled in by deploy/deploy.sh).
+# The page is sent with no-transform, so the CDN in front does not compress it; the compress middleware here does.
+http:
+  routers:
+    tirai:
+      entryPoints: [https]
+      rule: Host(`@DOMAIN@`)
+      service: tirai-svc
+      middlewares: [tirai-compress]
+      tls:
+        certResolver: @CERT_RESOLVER@
+      priority: 100
+    tirai-http:
+      entryPoints: [http]
+      rule: Host(`@DOMAIN@`)
+      service: tirai-svc
+      middlewares: [tirai-https]
+      priority: 100
+  middlewares:
+    tirai-compress:
+      compress:
+        minResponseBodyBytes: 256
+        excludedContentTypes: [image/png, image/jpeg, image/webp, font/woff2, video/mp4]
+    tirai-https:
+      redirectScheme:
+        scheme: https
+        permanent: true
+  services:
+    tirai-svc:
+      loadBalancer:
+        servers:
+          - url: http://tirai:8080

@@ -1,0 +1,26 @@
+# Tirai: one container (static site + relay) behind the host's reverse proxy. No published port.
+# Run through deploy/deploy.sh, which sources deploy/hos.env (host values, not tracked) first.
+name: tirai
+services:
+  tirai:
+    image: tirai:${TIRAI_TAG:-latest}
+    container_name: tirai
+    restart: unless-stopped
+    environment:
+      TZ: UTC
+      TIRAI_ACCOUNTS: /run/tirai/accounts.json
+      TIRAI_DATA: /data
+    volumes:
+      - ${TIRAI_SECRETS_DIR:?set TIRAI_SECRETS_DIR in deploy/hos.env}:/run/tirai:ro
+      - ${TIRAI_DATA_DIR:?set TIRAI_DATA_DIR in deploy/hos.env}:/data
+      - ${TIRAI_VIDEO_DIR:?set TIRAI_VIDEO_DIR in deploy/hos.env}:/app/dist/video:ro
+    read_only: true
+    tmpfs: [/tmp]
+    cpus: 0.5
+    mem_limit: 384m
+    networks: [proxy]
+
+networks:
+  proxy:
+    name: ${TIRAI_NETWORK:?set TIRAI_NETWORK in deploy/hos.env}
+    external: true
