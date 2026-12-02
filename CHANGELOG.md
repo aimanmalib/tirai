@@ -1,6 +1,14 @@
 # Changelog
 
-## 1.0.0 — 2 December 2026
+## 1.1.0, 2 December 2026 (UTC), after an independent review
+
+- "Make the relay lie": the relay serves the utility's card with its own X25519 key, and the browser refuses to seal.
+- "Break X25519 (quantum attacker)": the utility's X25519 key alone does not open a sealed day.
+- The relay pauses itself below a funds floor, with a clear message; an hourly low-funds warning on the host.
+- The utility console and `pnpm verify` re-check meter signatures with `@qorechain/pqc`.
+- The published seeds are labelled as demo role keys. The narration was checked against the script by transcription.
+
+## 1.0.0, 2 December 2026 (UTC)
 
 - TiraiLedger on the diana testnet: utility-signed enrolment, meter-signed commits of sealed days, household-signed
   grants and withdrawals, all checked with `pqcVerify` and `pqcKeyStatus`.

@@ -20,6 +20,14 @@ session, inside a pipeline I set up for hackathons.
    that clicks the whole demo path and sends real testnet transactions in Chromium and in WebKit with an iPhone 13
    profile; a gitleaks scan; a house style linter for public text; CI on GitHub.
 
+## After the first version (2 December, from 14:50 UTC)
+
+A separate read-only session reviewed Tirai the way a judge would: it scored it against the rubric with the competing
+entries, pressed the live demo twice, and wrote a ranked list of upgrades. The same builder session then built that
+list one item at a time (version 1.1.0 in CHANGELOG.md), each with tests, a green CI run, a deploy and a check of the
+live site in WebKit on an iPhone 13 profile. It left out one suggested kit, QoreScan, because it inventories a
+QoreChain node and Tirai does not run one.
+
 ## What the agents generated
 
 - `contracts/`: TiraiLedger, the tests and the invariant handler. `Pqc.sol` and the test mocks were adapted from my
