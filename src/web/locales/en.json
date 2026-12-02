@@ -34,7 +34,7 @@
   "step3.title": "Open it as the utility",
   "step3.body": "The utility console decrypts in your browser with the utility's key, then checks two things: the envelope's hash is the one on chain, and the meter's ML-DSA-87 signature is valid.",
   "step3.button": "Open with the utility key",
-  "step3.keyNote": "This demo publishes the utility's decryption key so you can play the utility. Its account keys are not published.",
+  "step3.keyNote": "Demo role key: the utility's decryption seed is published so you can play the utility. The utility's account keys and its identity on chain are not published, so nobody can register, rotate or sign as the utility.",
   "step3.tamper": "Change one bit and try again",
   "step3.tampered": "Refused: one changed bit and the envelope no longer opens ({code}).",
   "step3.hashOk": "Hash matches the ledger",
@@ -83,5 +83,6 @@
   "footer.ledger": "TiraiLedger on diana",
   "common.explorerHint": "Transaction links open the QoreChain explorer, which starts on mainnet: press Testnet once at the top of its page.",
   "footer.video": "Demo video (89 s, narrated by an AI clone of the author's voice)",
-  "relay.paused": "The demo relay is paused: its test QOR is below the floor that keeps it running through judging. Every earlier run is still on chain: the README lists the transactions, and `pnpm verify` re-checks them with no key. Opening and checking sealed days still works."
+  "relay.paused": "The demo relay is paused: its test QOR is below the floor that keeps it running through judging. Every earlier run is still on chain: the README lists the transactions, and `pnpm verify` re-checks them with no key. Opening and checking sealed days still works.",
+  "step5.keyNote": "Demo role key: the auditor's decryption seed is published so you can play the auditor. Its account keys and its identity on chain are not published."
 }

@@ -243,7 +243,7 @@ export function App() {
             </Step>
 
             <Step n={5} title={t("step5.title")} body={t("step5.body")} done={!!audit?.day} locked={!latest}>
-              <p className="small muted">{t("step5.beforeGrant")}</p>
+              <p className="small muted">{t("step5.beforeGrant")} {t("step5.keyNote")}</p>
               <div className="row">
                 {!liveGrant || liveGrant.expiresAt * 1000 < Date.now() ? (
                   <button type="button" className="btn" disabled={!latest || !!busy} onClick={grant}>{busy === "grant" ? t("common.waiting") : t("step5.grant")}</button>

@@ -34,7 +34,7 @@
   "step3.title": "Buka sebagai utiliti",
   "step3.body": "Konsol utiliti menyahsulit dalam pelayar anda dengan kunci utiliti, kemudian menyemak dua perkara: hash sampul sama dengan yang di rantai, dan tandatangan ML-DSA-87 meter sah.",
   "step3.button": "Buka dengan kunci utiliti",
-  "step3.keyNote": "Demo ini menerbitkan kunci nyahsulit utiliti supaya anda boleh menjadi utiliti. Kunci akaunnya tidak diterbitkan.",
+  "step3.keyNote": "Kunci peranan demo: benih nyahsulit utiliti diterbitkan supaya anda boleh memainkan peranan utiliti. Kunci akaun dan identiti utiliti di rantai tidak diterbitkan, jadi tiada sesiapa boleh mendaftar, menukar atau menandatangani sebagai utiliti.",
   "step3.tamper": "Ubah satu bit dan cuba lagi",
   "step3.tampered": "Ditolak: satu bit berubah dan sampul tidak lagi terbuka ({code}).",
   "step3.hashOk": "Hash sama dengan lejar",
@@ -83,5 +83,6 @@
   "footer.ledger": "TiraiLedger di diana",
   "common.explorerHint": "Pautan transaksi membuka penjelajah QoreChain, yang bermula pada mainnet: tekan Testnet sekali di bahagian atas halamannya.",
   "footer.video": "Video demo (89 s, narasi klon suara AI pembina)",
-  "relay.paused": "Relay demo dijeda: QOR ujiannya di bawah lantai yang mengekalkannya sepanjang penjurian. Setiap larian terdahulu masih di rantai: README menyenaraikan transaksinya, dan `pnpm verify` menyemaknya semula tanpa kunci. Membuka dan menyemak hari yang dimeterai masih berfungsi."
+  "relay.paused": "Relay demo dijeda: QOR ujiannya di bawah lantai yang mengekalkannya sepanjang penjurian. Setiap larian terdahulu masih di rantai: README menyenaraikan transaksinya, dan `pnpm verify` menyemaknya semula tanpa kunci. Membuka dan menyemak hari yang dimeterai masih berfungsi.",
+  "step5.keyNote": "Kunci peranan demo: benih nyahsulit juruaudit diterbitkan supaya anda boleh memainkan peranan juruaudit. Kunci akaun dan identitinya di rantai tidak diterbitkan."
 }

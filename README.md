@@ -194,7 +194,8 @@ The threat model is in [`docs/threat-model.md`](docs/threat-model.md).
 
 ## Limits
 
-- **The demo publishes two decryption keys.** The utility's and the auditor's QoreSeal seeds are in
+- **Demo role keys: the demo publishes two decryption seeds.** The utility's account keys and its identity on chain
+  are not published, and neither are the auditor's. The utility's and the auditor's QoreSeal seeds are in
   [`public/demo-keys/`](public/demo-keys/) so that anyone can play those roles. They open envelopes and nothing else:
   the account secret words, the secp256k1 keys and the ML-DSA-87 keys are not derivable from them. A real utility keeps
   its seed in its own office, and the same code works with a key that is never published.
