@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1, 2 December 2026 (UTC)
+
+- README in English and Malay: a "Judges in 2 minutes" path and a link line to the demo video (89 s) at the top, and a two-page judge pack, docs/tirai-judges.pdf. No code change.
+
 ## 1.1.0, 2 December 2026 (UTC), after an independent review
 
 - "Make the relay lie": the relay serves the utility's card with its own X25519 key, and the browser refuses to seal.

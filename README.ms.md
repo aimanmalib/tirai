@@ -3,8 +3,10 @@
 <h1 align="center">Tirai</h1>
 
 <p align="center"><b>Meter pintar anda tahu bila anda di rumah. Tirai memeterai setiap bacaan supaya hanya utiliti anda boleh membukanya.</b><br>
-<a href="https://tirai.sasateguh.com/?lang=ms"><b>demo langsung</b></a> · <a href="https://tirai.sasateguh.com/video/tirai.mp4"><b>video demo</b></a> · <a href="README.md">English</a> · <a href="AI_USAGE.md">penggunaan AI</a><br>
+<a href="https://tirai.sasateguh.com/?lang=ms"><b>demo langsung</b></a> · <a href="https://tirai.sasateguh.com/video/tirai.mp4"><b>video demo</b></a> · <a href="#juri-dalam-2-minit">juri dalam 2 minit</a> · <a href="README.md">English</a> · <a href="AI_USAGE.md">penggunaan AI</a><br>
 Dibina di Malaysia oleh <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
+
+<p align="center"><a href="https://tirai.sasateguh.com/video/tirai.mp4"><b>▶︎ video demo, 89 s</b></a> · <a href="docs/tirai-judges.pdf"><b>pek juri (PDF, 2 halaman, Inggeris)</b></a> · <a href="https://tirai.sasateguh.com/?lang=ms"><b>demo langsung, tanpa dompet</b></a> · <a href="#juri-dalam-2-minit"><b>juri dalam 2 minit</b></a></p>
 
 <p align="center"><img src="docs/images/screenshot-mobile-ms.png" width="220" alt="Laman Tirai dalam Bahasa Melayu pada iPhone"></p>
 
@@ -22,9 +24,16 @@ Tirai:
 - Konsol utiliti menyahsulit **dalam pelayar**, kemudian menyemak hash di rantai dan tandatangan meter.
 - Isi rumah boleh membenarkan juruaudit tenaga membaca hari tertentu untuk tempoh terhad, dan menarik balik kebenaran itu.
 
-Dibina untuk **Build Before Q-Day: The QoreChain Developer Fest**, trek Encrypted Apps, pada 2 Disember 2026 (UTC). Versi yang dihantar: **1.1.0** (tag git `v1.1.0`, [CHANGELOG](CHANGELOG.md)).
+Dibina untuk **Build Before Q-Day: The QoreChain Developer Fest**, trek Encrypted Apps, pada 2 Disember 2026 (UTC). Versi yang dihantar: **1.1.1** (tag git `v1.1.1`, [CHANGELOG](CHANGELOG.md)).
 
-## Semak dalam 3 minit
+## Juri dalam 2 minit
+
+1. Buka <https://tirai.sasateguh.com/?lang=ms>. Tekan **Pasang meter**, kemudian **Meterai semalam**: dua transaksi testnet
+   sebenar, kira-kira 10 saat setiap satu, tanpa dompet.
+2. Tekan **Buka dengan kunci utiliti**: hari itu terbuka dalam pelayar anda, hashnya sama dengan lejar dan tandatangan
+   ML-DSA-87 meter sah. Kemudian tekan **Suruh relay menipu**: pelayar enggan memeterai kepada kad yang diusik.
+
+Langkah penuh menyusul.
 
 1. Buka <https://tirai.sasateguh.com/?lang=ms> dan tekan **Tarik tirai**.
 2. Di bawah **Cuba dalam lima langkah**: pasang meter, meterai semalam, buka dengan kunci utiliti, cuba sebagai

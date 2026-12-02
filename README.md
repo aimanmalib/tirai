@@ -5,8 +5,10 @@
 <p align="center"><a href="https://github.com/aimanmalib/tirai/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/tirai/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="https://github.com/aimanmalib/tirai/blob/main/LICENSE"><img src="https://img.shields.io/github/license/aimanmalib/tirai" alt="Licence: Apache-2.0"></a> <img src="https://img.shields.io/badge/QoreChain-Diana%20testnet-7a1f3d" alt="QoreChain Diana testnet"></p>
 
 <p align="center"><b>Your smart meter knows when you are home. Tirai seals every reading so only your utility can open it.</b> · <i>Meter pintar anda tahu bila anda di rumah. Tirai memeterai setiap bacaan supaya hanya utiliti anda boleh membukanya.</i><br>
-<a href="https://tirai.sasateguh.com"><b>live demo</b></a> · <a href="https://tirai.sasateguh.com/video/tirai.mp4"><b>demo video</b></a> · <a href="#check-it-in-3-minutes">check it in 3 minutes</a> · <a href="#proof-on-testnet">proof on testnet</a> · <a href="#encrypted-apps-track-requirements">track requirements</a> · <a href="#run-it">run it</a> · <a href="#limits">limits</a> · <a href="AI_USAGE.md">AI usage</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
+<a href="https://tirai.sasateguh.com"><b>live demo</b></a> · <a href="https://tirai.sasateguh.com/video/tirai.mp4"><b>demo video</b></a> · <a href="#judges-in-2-minutes">judges in 2 minutes</a> · <a href="#proof-on-testnet">proof on testnet</a> · <a href="#encrypted-apps-track-requirements">track requirements</a> · <a href="#run-it">run it</a> · <a href="#limits">limits</a> · <a href="AI_USAGE.md">AI usage</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
+
+<p align="center"><a href="https://tirai.sasateguh.com/video/tirai.mp4"><b>▶︎ demo video, 89 s</b></a> · <a href="docs/tirai-judges.pdf"><b>judge pack (PDF, 2 pages)</b></a> · <a href="https://tirai.sasateguh.com"><b>live demo, no wallet</b></a> · <a href="#judges-in-2-minutes"><b>judges in 2 minutes</b></a></p>
 
 <p align="center"><img src="docs/images/screenshot-desktop.png" width="640" alt="The Tirai home page: the headline, and one day of half-hourly readings from a simulated home with the empty hours shaded"> <img src="docs/images/screenshot-mobile-ms.png" width="180" alt="The same page in Malay on an iPhone"></p>
 
@@ -30,11 +32,18 @@ Tirai keeps the meter honest and the readings private:
 
 Built for **Build Before Q-Day: The QoreChain Developer Fest**, Encrypted Apps track. I built it during the fest: the
 first commit is [`2b2b6ab`](https://github.com/aimanmalib/tirai/commit/2b2b6ab) on 2 December 2026 (UTC). The
-submitted version is **1.1.0**, git tag [`v1.1.0`](https://github.com/aimanmalib/tirai/releases/tag/v1.1.0) ([CHANGELOG](CHANGELOG.md)).
+submitted version is **1.1.1**, git tag [`v1.1.1`](https://github.com/aimanmalib/tirai/releases/tag/v1.1.1) ([CHANGELOG](CHANGELOG.md)).
 
 <p align="center"><img src="docs/images/screenshot-curtain.png" width="640" alt="The same day after Tirai seals it: a maroon curtain covers the bars, which is what everyone except the utility sees"></p>
 
-## Check it in 3 minutes
+## Judges in 2 minutes
+
+1. Open <https://tirai.sasateguh.com>. Press **Install the meter**, then **Seal yesterday**: two real testnet
+   transactions, about 10 seconds each, no wallet.
+2. Press **Open with the utility key**: the day opens in your browser, its hash matches the ledger and the meter's
+   ML-DSA-87 signature verifies. Then press **Make the relay lie**: the browser refuses to seal to a tampered card.
+
+The longer walk-through follows.
 
 The [demo video](https://tirai.sasateguh.com/video/tirai.mp4) (89 seconds) shows the same path on the live site. Its narration is an AI clone of my own voice (ElevenLabs).
 
