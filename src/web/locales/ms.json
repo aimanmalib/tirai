@@ -88,5 +88,8 @@
   "lie.button": "Suruh relay menipu",
   "lie.body": "Tiada meter diperlukan. Relay menghidang kad penerima sebenar utiliti dengan kunci X25519 relay sendiri ditukar masuk. Pelayar yang menerimanya akan memeterai separuh sampul anda kepada kunci yang relay pegang, bukan utiliti.",
   "lie.refused": "Ditolak sebelum memeterai: kad tidak sepadan dengan kunci tandatangan utiliti di rantai ({reason}). Tiada apa-apa dimeterai atau dihantar.",
-  "lie.accepted": "Pelayar menerima kad palsu. Itu satu pepijat."
+  "lie.accepted": "Pelayar menerima kad palsu. Itu satu pepijat.",
+  "quantum.button": "Pecahkan X25519 (penyerang kuantum)",
+  "quantum.body": "Andaikan komputer kuantum telah memecahkan X25519 dan penyerang memegang kunci peribadi X25519 sebenar utiliti. Separuh ML-KEM-1024 masih perlu dipecahkan juga.",
+  "quantum.refused": "Masih tertutup: dengan kunci peribadi X25519 utiliti tetapi tanpa kunci peribadi ML-KEM-1024nya, sampul tidak terbuka ({code})."
 }

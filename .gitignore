@@ -23,6 +23,7 @@ coverage/
 /video/*
 !/video/tangkap/
 !/video/skrip.json
+!/video/transkrip.json
 !/video/filem.json
 !/video/garis.json
 !/video/index.tmpl

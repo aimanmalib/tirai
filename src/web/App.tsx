@@ -34,6 +34,7 @@ export function App() {
   const [spy, setSpy] = useState<string>();
   const [audit, setAudit] = useState<{ grantId: number; live: boolean; day?: DayReadings }>();
   const [lie, setLie] = useState<string>();
+  const [quantum, setQuantum] = useState<string>();
   const [sizes, setSizes] = useState<{ plain: number; sealed: number }>();
   const today = dayOf(Date.now() / 1000);
   const sample = useMemo(() => simulateDay(SAMPLE_ID, today - 1), [today]);
@@ -114,6 +115,18 @@ export function App() {
       open({ chainId: CHAIN_ID, purpose: PURPOSE_READING, envelope: envelopeFromText(latest.envelope), keys: generateSealKeys() });
       setSpy("OPENED");
     } catch (e) { setSpy(errText(e)); }
+  });
+
+  // A quantum attacker who broke X25519: the utility's real X25519 secret, any ML-KEM-1024 secret but the utility's.
+  const tryQuantum = run("quantum", async () => {
+    if (!latest) return;
+    const k = await getJson<{ seed: string }>("/demo-keys/utility.json");
+    const real = sealKeysFromSeed(fromHexStr(k.seed));
+    const xOnly = { ...real, mlkemSecretKey: generateSealKeys().mlkemSecretKey };
+    try {
+      open({ chainId: CHAIN_ID, purpose: PURPOSE_READING, envelope: envelopeFromText(latest.envelope), keys: xOnly });
+      setQuantum("OPENED");
+    } catch (e) { setQuantum(errText(e)); }
   });
 
   const grant = run("grant", async () => {
@@ -257,6 +270,11 @@ export function App() {
               )}
               <button type="button" className="btn" disabled={!latest || !!busy} onClick={trySpy}>{t("step4.button")}</button>
               {spy && <p className="refused">{t("step4.refused", { code: spy })}</p>}
+              <div className="lie">
+                <p className="small">{t("quantum.body")}</p>
+                <button type="button" className="btn btn-quiet" disabled={!latest || !!busy} onClick={tryQuantum}>{t("quantum.button")}</button>
+                {quantum && <p className={quantum === "OPENED" ? "error" : "refused"}>{quantum === "OPENED" ? "OPENED" : t("quantum.refused", { code: quantum })}</p>}
+              </div>
             </Step>
 
             <Step n={5} title={t("step5.title")} body={t("step5.body")} done={!!audit?.day} locked={!latest}>

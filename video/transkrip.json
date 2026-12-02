@@ -1,0 +1,115 @@
+{
+ "_nota": "Narration of video/demo.mp4 transcribed with faster-whisper (CPU, int8) on a remote worker, 2 Dec 2026 UTC, compared with video/skrip.json word by word. Differences are mostly spelling of terms (ML-KEM, QoreChain, Tirai) and numbers.",
+ "models": {
+  "small.en": {
+   "wer_approx": 0.102,
+   "words_script": 236,
+   "differences": [
+    [
+     "eight",
+     "8"
+    ],
+    [
+     "tirai",
+     "t ri"
+    ],
+    [
+     "it",
+     "you"
+    ],
+    [
+     "qorechain",
+     "corechain"
+    ],
+    [
+     "kem",
+     "chem"
+    ],
+    [
+     "ml dsa",
+     "mldsa"
+    ],
+    [
+     "pqckeystatus and pqcverify i seal",
+     "pqc key status and pqc verify i see"
+    ],
+    [
+     "2 025",
+     "2025"
+    ],
+    [
+     "ml dsa",
+     "mldsa"
+    ],
+    [
+     "the",
+     "a"
+    ],
+    [
+     "s",
+     ""
+    ],
+    [
+     "tirai",
+     "kirai"
+    ],
+    [
+     "sasateguh",
+     "sasatego"
+    ]
+   ],
+   "transcript": "Your smart meter reports every half hour. A flat line from 8 in the morning tells anyone who reads it that nobody is home. T-Ri seals each day of readings in your browser so only your utility can open you. This is the live demo on the Corechain testnet with no wallet needed. The utility registered an ML Chem 1024 encryption key on chain bound to its MLDSA 87 key by a signed recipient card. I install a meter. The utility signs it in and the ledger checks that signature with PQC key status and PQC verify. I see yesterday the browser reads the utility's key from the chain, checks the card and seals 305 bytes of readings into a 2025 byte envelope. The meter signs it with MLDSA 87. The chain keeps only the hash. Now I am the utility. The envelope opens in a browser, the hash matches the ledger and the meter signature is valid. Change one bit and it refuses to open. A snoop gets the ledger record and the envelope. Their own key cannot open it. The household can let an energy auditor in for one hour. The browser seals the day again to the auditor's registered key and the household signs the consent on chain. I withdraw it and the auditor console refuses. Kirai, meter readings only your utility can open. Try it at tirai.sasatego.com"
+  },
+  "medium.en": {
+   "wer_approx": 0.148,
+   "words_script": 236,
+   "differences": [
+    [
+     "eight",
+     "8"
+    ],
+    [
+     "tirai",
+     "terai"
+    ],
+    [
+     "qorechain",
+     "corechain"
+    ],
+    [
+     "ml kem",
+     "mlcam"
+    ],
+    [
+     "ml dsa 87",
+     "mldsa87"
+    ],
+    [
+     "pqckeystatus and pqcverify",
+     "pqc key status and pqc verify"
+    ],
+    [
+     "2 025",
+     "2025"
+    ],
+    [
+     "ml dsa 87",
+     "mldsa87"
+    ],
+    [
+     "the",
+     "a"
+    ],
+    [
+     "one",
+     "1"
+    ],
+    [
+     "tirai meter readings only your utility can open try it at tirai sasateguh com",
+     ""
+    ]
+   ],
+   "transcript": "Your smart meter reports every half hour. A flat line from 8 in the morning tells anyone who reads it that nobody is home. Terai seals each day of readings in your browser so only your utility can open it. This is the live demo on the corechain testnet with no wallet needed. The utility registered an MLCAM 1024 encryption key on-chain, bound to its MLDSA87 key by a signed recipient card. I install a meter. The utility signs it in, and the ledger checks that signature with PQC key status and PQC verify. I seal yesterday. The browser reads the utility's key from the chain, checks the card, and seals 305 bytes of readings into a 2025 byte envelope. The meter signs it with MLDSA87. The chain keeps only the hash. Now I am the utility. The envelope opens in a browser, the hash matches the ledger, and the meter's signature is valid. Change one bit, and it refuses to open. A snoop gets the ledger record and the envelope. Their own key cannot open it. The household can let an energy auditor in for 1 hour. The browser seals the day again to the auditor's registered key, and the household signs the consent on-chain. I withdraw it, and the auditor console refuses."
+  }
+ }
+}

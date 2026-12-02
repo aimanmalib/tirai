@@ -88,5 +88,8 @@
   "lie.button": "Make the relay lie",
   "lie.body": "No meter needed. The relay serves the utility's real recipient card with its own X25519 key swapped in. A browser that accepted it would seal half of your envelope to a key the relay holds and the utility does not.",
   "lie.refused": "Refused before sealing: the card does not match the utility's signing keys on chain ({reason}). Nothing was sealed or sent.",
-  "lie.accepted": "The browser accepted the forged card. That would be a bug."
+  "lie.accepted": "The browser accepted the forged card. That would be a bug.",
+  "quantum.button": "Break X25519 (quantum attacker)",
+  "quantum.body": "Suppose a quantum computer has broken X25519 and the attacker holds the utility's real X25519 secret. The ML-KEM-1024 half still has to be broken too.",
+  "quantum.refused": "Still closed: with the utility's X25519 secret but not its ML-KEM-1024 secret, the envelope does not open ({code})."
 }

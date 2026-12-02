@@ -41,6 +41,8 @@ test("the full demo path on the testnet", async ({ page }, info) => {
 
   await page.getByRole("button", { name: "Try to open it with another key" }).click();
   await expect(page.getByText(/Cannot open: this key is not one of the keys/)).toBeVisible();
+  await page.getByRole("button", { name: "Break X25519 (quantum attacker)" }).click();
+  await expect(page.getByText(/Still closed: with the utility's X25519 secret/)).toBeVisible();
 
   await page.getByRole("button", { name: "Grant one hour" }).click();
   await expect(page.getByRole("button", { name: "Withdraw consent" })).toBeVisible({ timeout: 120_000 });

@@ -39,7 +39,8 @@ Dibina untuk **Build Before Q-Day: The QoreChain Developer Fest**, trek Encrypte
 Di bawah langkah 2, butang **Suruh relay menipu** meminta kad penerima utiliti daripada relay, dan relay menjawab dengan kad
 sebenar yang kunci X25519nya ditukar kepada kunci relay. Pelayar menyemak kad dengan kunci secp256k1 dan ML-DSA-87 utiliti
 di rantai dan enggan memeterai (`CARD_INVALID`). Relay juga tidak boleh menukar kunci ML-KEM-1024, kerana pelayar membacanya
-terus dari daftar kunci rantai.
+terus dari daftar kunci rantai. Di bawah langkah 4, **Pecahkan X25519 (penyerang kuantum)** cuba membuka sampul dengan kunci peribadi
+X25519 sebenar utiliti tanpa kunci peribadi ML-KEM-1024nya, dan sampul kekal tertutup.
 
 ## Bukti di testnet
 
@@ -59,7 +60,7 @@ Langkah penuh untuk salinan sendiri di testnet ada dalam [README bahasa Inggeris
 
 ## Ujian
 
-34 ujian Foundry (31 unit, 3 fuzz), 4 invarian, 24 ujian vitest, dan 2 ujian Playwright bagi setiap pelayar (Chromium
+34 ujian Foundry (31 unit, 3 fuzz), 4 invarian, 26 ujian vitest, dan 2 ujian Playwright bagi setiap pelayar (Chromium
 dan WebKit iPhone 13). Ujian rantai Playwright menekan seluruh laluan demo dengan transaksi sebenar.
 
 ## Had

@@ -173,7 +173,7 @@ TIRAI_ACCOUNTS=$PWD/state/accounts.json pnpm start   # site and relay on http://
 | --- | --- | --- |
 | Foundry unit and fuzz tests | 34 (31 unit, 3 fuzz with 512 runs each) | `cd contracts && forge test` |
 | Foundry invariants | 4, driven by a handler that sends valid and forged commits | same |
-| vitest (shared code, relay, server, relay lie, two ML-DSA-87 implementations) | 24 | `pnpm test` |
+| vitest (shared code, relay, server, relay lie, hybrid envelope, two ML-DSA-87 implementations) | 26 | `pnpm test` |
 | Playwright (Chromium and WebKit iPhone 13) | 2 tests per browser; the chain test sends real transactions and runs only with `TIRAI_E2E_CHAIN=1` | `pnpm playwright test` |
 
 The invariants check that no forged reading is ever accepted, that each meter's day count matches the accepted
@@ -190,6 +190,10 @@ secp256k1 and ML-DSA-87 keys on chain and refuses to seal: `CARD_INVALID`, nothi
 also cannot swap the ML-KEM-1024 key, because the browser reads that key from the chain's registry itself. Tests:
 [`test/lie.test.ts`](test/lie.test.ts) and the browser test, which presses the button in Chromium and in WebKit on an
 iPhone 13 profile.
+
+Under step 4, **Break X25519 (quantum attacker)** plays the attacker this track is about: it opens your sealed day with
+the utility's real X25519 secret and any ML-KEM-1024 secret but the utility's. The envelope stays closed, because the
+hybrid key needs both halves ([`test/hybrid.test.ts`](test/hybrid.test.ts)).
 
 <p align="center"><img src="docs/images/relay-lie-mobile.png" width="260" alt="On an iPhone: the Make the relay lie button and the refusal, CARD_INVALID, nothing was sealed or sent"></p>
 
