@@ -1,0 +1,23 @@
+// Screenshots of the live site for the README and the cover image (real product, no mock-ups).
+import { chromium, webkit, devices } from "@playwright/test";
+const url = process.env.BASE_URL ?? "https://tirai.sasateguh.com";
+const b = await chromium.launch();
+const logo = await b.newPage({ viewport: { width: 512, height: 512 } });
+await logo.setContent(`<html><body style="margin:0"><img src="${url}/favicon.svg" width="512" height="512"></body></html>`);
+await logo.waitForTimeout(500);
+await logo.screenshot({ path: "brand/logo-512.png", omitBackground: true });
+const d = await b.newPage({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
+await d.goto(`${url}/?lang=en`);
+await d.waitForTimeout(800);
+await d.screenshot({ path: "docs/images/screenshot-desktop.png" });
+await d.getByRole("button", { name: "Draw the curtain" }).click();
+await d.waitForTimeout(1200);
+await d.screenshot({ path: "docs/images/screenshot-curtain.png" });
+await b.close();
+const w = await webkit.launch();
+const m = await w.newPage({ ...devices["iPhone 13"] });
+await m.goto(`${url}/?lang=ms`);
+await m.waitForTimeout(800);
+await m.screenshot({ path: "docs/images/screenshot-mobile-ms.png" });
+await w.close();
+console.log("ok");

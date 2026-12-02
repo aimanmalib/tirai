@@ -1,0 +1,11 @@
+# gitleaks: default rules plus three path allowlists, each holding PUBLIC data only.
+# - public/cards/: recipient cards; "mlkemKeySha3" is the hash of a public ML-KEM-1024 key.
+# - evidence/: transaction hashes and public results of testnet runs.
+# - public/demo-keys/: the demo utility's and auditor's decryption seeds, published on purpose so judges can play
+#   those roles (README, Limits). They give no access to any account.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "public testnet data"
+paths = ['''^public/cards/''', '''^evidence/''', '''^public/demo-keys/''']
